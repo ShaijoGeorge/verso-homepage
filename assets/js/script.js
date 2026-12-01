@@ -1,20 +1,30 @@
-/* ---------- App Version Config ---------- */
-/* Update this single variable when you release a new version! */
-const APP_VERSION = "2.0.2";
+/* ---------- App Version & GitHub Releases Config ---------- */
+const GITHUB_REPO = "ShaijoGeorge/Verso";
+const FALLBACK_VERSION = "2.0.3";
+const FALLBACK_APK_URL = `https://github.com/${GITHUB_REPO}/releases/download/v${FALLBACK_VERSION}/verso-v${FALLBACK_VERSION}.apk`;
+const RELEASE_CACHE_KEY = "verso-latest-apk-v1";
+const RELEASE_CACHE_TTL_MS = 15 * 60 * 1000;
 
 /* ---------- Download links ---------- */
 const DOWNLOADS = {
-  android: `downloads/verso-v${APP_VERSION}.apk`,
+  android: FALLBACK_APK_URL,
   windows: "#download",
   source:  "#"
 };
+
+function applyAndroidDownload(url, filename) {
+  document.querySelectorAll('[data-dl="android"]').forEach(a => {
+    a.href = url;
+    if (filename) a.download = filename;
+  });
+}
 
 document.querySelectorAll("[data-dl]").forEach(a => {
   const url = DOWNLOADS[a.dataset.dl];
   if (url) {
     a.href = url;
     if (a.dataset.dl === "android") {
-      a.download = `verso-v${APP_VERSION}.apk`;
+      a.download = `verso-v${FALLBACK_VERSION}.apk`;
     }
   }
 });
@@ -22,6 +32,39 @@ document.querySelectorAll("[data-dl]").forEach(a => {
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+async function resolveLatestApk() {
+  try {
+    const cachedRaw = safeGet(RELEASE_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && cached.url && Date.now() - cached.ts < RELEASE_CACHE_TTL_MS) {
+        applyAndroidDownload(cached.url, cached.name);
+        return;
+      }
+    }
+
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+      headers: { Accept: "application/vnd.github.v3+json" }
+    });
+    if (!res.ok) return;
+
+    const data = await res.json();
+    const assets = Array.isArray(data.assets) ? data.assets : [];
+    const apk = assets.find(a => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"));
+    if (apk && apk.browser_download_url) {
+      applyAndroidDownload(apk.browser_download_url, apk.name);
+      safeSet(RELEASE_CACHE_KEY, JSON.stringify({
+        url: apk.browser_download_url,
+        name: apk.name,
+        ts: Date.now()
+      }));
+    }
+  } catch {
+    // Keep fallback GitHub Release URL silently on network/rate-limit errors
+  }
+}
+resolveLatestApk();
 
 /* ---------- Hero: field of chapters that fill in ---------- */
 const field = document.getElementById("field");
