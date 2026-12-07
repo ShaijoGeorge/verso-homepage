@@ -186,27 +186,64 @@
           <p class="fine">Early Direct Release &bull; 100% Free &amp; Ad-Free</p>
         </div>
 
-        <div class="phone" aria-hidden="true">
-          <div class="phone-screen">
-            <div class="ph-top">
-              <div class="ph-user">
-                <img src="assets/images/verso1.png" alt="" class="ph-icon" width="18" height="18">
-                <span class="ph-hello">Good evening</span>
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="hero-halo" viewBox="0 0 520 520" fill="none">
+            <defs>
+              <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"/>
+                <stop offset="62%" stop-color="currentColor" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="260" cy="260" r="245" fill="url(#haloGlow)"/>
+            <g class="halo-ring-outer">
+              <circle cx="260" cy="260" r="236" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 10"/>
+              <circle cx="260" cy="260" r="214" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+              <g stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2" stroke-linecap="round">
+                <line x1="260" y1="16" x2="260" y2="34"/>
+                <line x1="260" y1="486" x2="260" y2="504"/>
+                <line x1="16" y1="260" x2="34" y2="260"/>
+                <line x1="486" y1="260" x2="504" y2="260"/>
+                <line x1="88" y1="88" x2="100" y2="100"/>
+                <line x1="420" y1="420" x2="432" y2="432"/>
+                <line x1="432" y1="88" x2="420" y2="100"/>
+                <line x1="100" y1="420" x2="88" y2="432"/>
+              </g>
+            </g>
+            <g class="halo-ring-inner">
+              <circle cx="260" cy="260" r="184" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="2 14"/>
+              <path class="draw-hero" pathLength="1" d="M260 66 L260 454 M66 260 L454 260" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+            </g>
+            <g class="halo-stars" fill="currentColor">
+              <path class="star-twinkle" d="M416 74 L420 90 L436 94 L420 98 L416 114 L412 98 L396 94 L412 90 Z" fill-opacity="0.72"/>
+              <path class="star-twinkle star-delay" d="M98 134 L100.5 144 L110 146.5 L100.5 149 L98 159 L95.5 149 L86 146.5 L95.5 144 Z" fill-opacity="0.5"/>
+              <circle class="star-twinkle" cx="436" cy="378" r="2.5" fill-opacity="0.48"/>
+              <circle class="star-twinkle star-delay" cx="84" cy="364" r="2" fill-opacity="0.42"/>
+            </g>
+          </svg>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="ph-top">
+                <div class="ph-user">
+                  <img src="assets/images/verso1.png" alt="" class="ph-icon" width="18" height="18">
+                  <span class="ph-hello">Good evening</span>
+                </div>
+                <span class="ph-streak">&#128293; <b data-count="21">0</b> days</span>
               </div>
-              <span class="ph-streak">&#128293; <b data-count="21">0</b> days</span>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" class="ring">
+                  <circle cx="60" cy="60" r="50" class="ring-bg" />
+                  <circle cx="60" cy="60" r="50" class="ring-fg" id="ring" pathLength="100" />
+                </svg>
+                <div class="ring-text"><b data-count="34" data-suffix="%">0%</b><span>of the Bible read</span></div>
+              </div>
+              <div class="ph-bars">
+                <div><span>Old Testament</span><i><u style="--w:28%"></u></i></div>
+                <div><span>New Testament</span><i><u style="--w:51%"></u></i></div>
+              </div>
+              <div class="ph-grid" id="phGrid"></div>
             </div>
-            <div class="ring-wrap">
-              <svg viewBox="0 0 120 120" class="ring">
-                <circle cx="60" cy="60" r="50" class="ring-bg" />
-                <circle cx="60" cy="60" r="50" class="ring-fg" id="ring" pathLength="100" />
-              </svg>
-              <div class="ring-text"><b data-count="34" data-suffix="%">0%</b><span>of the Bible read</span></div>
-            </div>
-            <div class="ph-bars">
-              <div><span>Old Testament</span><i><u style="--w:28%"></u></i></div>
-              <div><span>New Testament</span><i><u style="--w:51%"></u></i></div>
-            </div>
-            <div class="ph-grid" id="phGrid"></div>
           </div>
         </div>
       </div>
@@ -311,6 +348,17 @@
                     <button type="button" data-ptheme="light">Light</button>
                   </div>
                   <blockquote class="st-verse-card">
+                    <div class="st-verse-lamp" aria-hidden="true">
+                      <svg class="lamp-svg" viewBox="0 0 48 48" fill="none">
+                        <circle class="lamp-halo" cx="34" cy="14" r="11" fill="currentColor" fill-opacity="0.16"/>
+                        <path d="M10 30 C10 24, 16 22, 26 22 L34 20 C36 20, 38 22, 36 25 C34 29, 28 33, 20 33 C13 33, 10 32, 10 30 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M11 26 C6 26, 5 21, 9 20 C12 19, 14 22, 14 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M14 33 L12 37 L28 37 L26 33" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g class="lamp-flame">
+                          <path d="M34 9 C36.8 13, 37.5 15.6, 36.2 17.5 C35 19, 33 19, 31.8 17.5 C30.5 15.6, 31.2 13, 34 9 Z" fill="currentColor"/>
+                        </g>
+                      </svg>
+                    </div>
                     <p>&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo;</p>
                     <cite>Psalm 119:105</cite>
                   </blockquote>
@@ -322,6 +370,28 @@
         </div>
       </div>
     </section>
+
+    <!-- SACRED SCRIPTURE DIVIDER -->
+    <div class="sacred-divider" aria-hidden="true">
+      <svg class="divider-svg" viewBox="0 0 640 72" fill="none">
+        <path class="draw-scroll" pathLength="1" d="M24 36 L248 36" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+        <path class="draw-scroll" pathLength="1" d="M616 36 L392 36" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Left Olive Branch -->
+        <path class="draw-scroll" pathLength="1" d="M262 38 C242 36, 224 30, 206 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="draw-scroll" pathLength="1" d="M244 35 C242 26, 234 22, 229 24 C231 30, 237 34, 244 35 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="draw-scroll" pathLength="1" d="M226 30 C222 22, 214 20, 210 22 C213 27, 219 30, 226 30 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="draw-scroll" pathLength="1" d="M234 34 C230 42, 222 45, 217 42 C220 37, 227 34, 234 34 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Right Olive Branch -->
+        <path class="draw-scroll" pathLength="1" d="M378 38 C398 36, 416 30, 434 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="draw-scroll" pathLength="1" d="M396 35 C398 26, 406 22, 411 24 C409 30, 403 34, 396 35 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="draw-scroll" pathLength="1" d="M414 30 C418 22, 426 20, 430 22 C427 27, 421 30, 414 30 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="draw-scroll" pathLength="1" d="M406 34 C410 42, 418 45, 423 42 C420 37, 413 34, 406 34 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Center Open Scripture & Cross -->
+        <path class="draw-scroll" pathLength="1" d="M286 48 C298 43, 310 43, 320 49 C330 43, 342 43, 354 48 L354 22 C342 17, 330 18, 320 24 C310 18, 298 17, 286 22 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path class="draw-scroll" pathLength="1" d="M320 24 L320 49" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="draw-scroll" pathLength="1" d="M320 8 L320 18 M315 12 L325 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
 
     <!-- FEATURES -->
     <section class="features" id="features">
@@ -337,6 +407,16 @@
               <span class="canon-pill">Catholic &bull; 73</span>
               <span class="canon-pill">Protestant &bull; 66</span>
               <span class="canon-pill">Orthodox &bull; 77</span>
+            </div>
+            <div class="canon-arch" aria-hidden="true">
+              <svg viewBox="0 0 420 52" fill="none">
+                <path d="M16 42 Q210 2 404 42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                <path id="genesisArchFg" pathLength="100" d="M16 42 Q210 2 404 42" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <g transform="translate(210, 14)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <line x1="0" y1="-8" x2="0" y2="8"/>
+                  <line x1="-5" y1="-3" x2="5" y2="-3"/>
+                </g>
+              </svg>
             </div>
             <div class="try">
               <div class="chapters" id="chapters" role="group" aria-label="Genesis chapters"></div>
@@ -416,11 +496,35 @@
     <!-- ABOUT SECTION -->
     <section class="about" id="about">
       <div class="wrap">
-        <div class="about-header">
-          <span class="section-tag">Our Mission</span>
-          <h2>Built for the habit of reading Scripture</h2>
-          <p class="about-intro">&ldquo;Help people build a consistent Bible reading habit and track their
-            progress.&rdquo;</p>
+        <div class="about-top">
+          <div class="about-header">
+            <span class="section-tag">Our Mission</span>
+            <h2>Built for the habit of reading Scripture</h2>
+            <p class="about-intro">&ldquo;Help people build a consistent Bible reading habit and track their
+              progress.&rdquo;</p>
+          </div>
+          <div class="mission-crest" aria-hidden="true">
+            <svg class="mission-crest-svg" viewBox="0 0 220 220" fill="none">
+              <circle class="draw-scroll" pathLength="1" cx="110" cy="110" r="96" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 8"/>
+              <circle class="draw-scroll" pathLength="1" cx="110" cy="110" r="78" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>
+              <!-- Radiant Rays -->
+              <g class="crest-rays" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round">
+                <line class="draw-scroll" pathLength="1" x1="110" y1="22" x2="110" y2="38"/>
+                <line class="draw-scroll" pathLength="1" x1="62" y1="42" x2="72" y2="54"/>
+                <line class="draw-scroll" pathLength="1" x1="158" y1="42" x2="148" y2="54"/>
+                <line class="draw-scroll" pathLength="1" x1="36" y1="86" x2="50" y2="91"/>
+                <line class="draw-scroll" pathLength="1" x1="184" y1="86" x2="170" y2="91"/>
+              </g>
+              <!-- Cross above open scroll -->
+              <path class="draw-scroll" pathLength="1" d="M110 52 L110 86 M98 64 L122 64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <!-- Open Scripture / Scroll -->
+              <path class="draw-scroll" pathLength="1" d="M52 150 C76 138, 96 140, 110 152 C124 140, 144 138, 168 150 L168 102 C144 90, 124 92, 110 104 C96 92, 76 90, 52 102 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path class="draw-scroll" pathLength="1" d="M110 104 L110 152" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Illuminated text lines on pages -->
+              <path class="draw-scroll" pathLength="1" d="M66 114 L96 112 M66 125 L96 123 M66 136 L90 134" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+              <path class="draw-scroll" pathLength="1" d="M124 112 L154 114 M124 123 L154 125 M124 134 L148 136" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
 
         <div class="about-story">

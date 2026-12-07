@@ -162,6 +162,11 @@ for (let n = 1; n <= 50; n++) {
 function update() {
   const on = [...chapters.children].filter(b => b.getAttribute("aria-pressed") === "true");
   readCount.textContent = on.length;
+  const archFg = document.getElementById("genesisArchFg");
+  if (archFg) {
+    const pct = (on.length / 50) * 100;
+    archFg.style.strokeDashoffset = String(Math.max(0, 100 - pct));
+  }
   safeSet(KEY, JSON.stringify(on.map(b => +b.textContent)));
 }
 document.getElementById("resetChapters").addEventListener("click", () => {
@@ -450,6 +455,54 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
       journeyTrigger = null;
     };
   });
+
+  // Biblical SVG stroke-draw & celestial halo scroll animations
+  const heroHalo = document.querySelector(".hero-halo");
+  if (heroHalo) {
+    gsap.to(heroHalo, {
+      rotation: 22,
+      scale: 1.05,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8
+      }
+    });
+  }
+
+  const dividerPaths = document.querySelectorAll(".sacred-divider .draw-scroll");
+  if (dividerPaths.length > 0) {
+    gsap.set(dividerPaths, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.to(dividerPaths, {
+      strokeDashoffset: 0,
+      stagger: 0.04,
+      ease: "power1.out",
+      scrollTrigger: {
+        trigger: ".sacred-divider",
+        start: "top 88%",
+        end: "top 48%",
+        scrub: 0.6
+      }
+    });
+  }
+
+  const crestPaths = document.querySelectorAll(".mission-crest-svg .draw-scroll");
+  if (crestPaths.length > 0) {
+    gsap.set(crestPaths, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.to(crestPaths, {
+      strokeDashoffset: 0,
+      stagger: 0.05,
+      ease: "power1.out",
+      scrollTrigger: {
+        trigger: ".about-top",
+        start: "top 85%",
+        end: "top 38%",
+        scrub: 0.6
+      }
+    });
+  }
 
   // Subtle magnetic pull on primary buttons for mouse users
   if (window.matchMedia("(pointer: fine)").matches) {
