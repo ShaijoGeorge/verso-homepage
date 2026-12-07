@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Release Notes &mdash; Verso</title>
-  <meta name="description" content="Release notes, new features, and recent updates for Verso — the calm, distraction-free Bible reading tracker.">
+  <meta name="description" content="Release notes, version history, and APK downloads for current and previous versions of Verso Bible Reading Tracker.">
   <meta name="theme-color" content="#1b1830">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://versobibletracker.netlify.app/releases.html">
@@ -45,64 +45,102 @@
       <div class="legal-header">
         <a href="index.html" class="back-link">&larr; Back to Home</a>
         <h1>Release Notes</h1>
-        <p class="legal-meta">Recent updates, improvements, and fixes for Verso.</p>
+        <p class="legal-meta">Version history, improvements, and direct Android downloads for current and previous releases.</p>
       </div>
 
-      <div class="release-list" id="releasesList" aria-live="polite">
-        <article class="release-card">
-          <div class="release-head">
-            <div class="release-title-row">
-              <h2>Verso v2.0.3</h2>
-              <span class="dl-pill dl-pill-direct">Latest</span>
-            </div>
-            <p class="release-date">Android Release</p>
-          </div>
-          <div class="release-body">
-            <p>Latest Android release with stability refinements and general improvements.</p>
-          </div>
-          <div class="release-actions">
-            <a class="btn primary" href="index.html#download">Get Latest Version</a>
-          </div>
-        </article>
+      <div class="release-toolbar" aria-label="Filter releases">
+        <div class="release-summary">
+          <span class="release-count" id="releaseCount">4 releases</span>
+          <span class="release-sep" aria-hidden="true">&bull;</span>
+          <span class="release-platform">Android (APK)</span>
+        </div>
+        <div class="release-search-wrap">
+          <label class="sr-only" for="releaseFilter">Filter release notes</label>
+          <input
+            id="releaseFilter"
+            class="release-search"
+            type="search"
+            placeholder="Filter by version or feature…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+      </div>
 
-        <article class="release-card">
-          <div class="release-head">
-            <div class="release-title-row">
-              <h2>Verso v2.0.2</h2>
+      <div id="releasesContainer" aria-live="polite">
+        <section class="release-section" aria-label="Latest release">
+          <article class="release-card release-card-latest">
+            <div class="release-card-top">
+              <div class="release-head">
+                <div class="release-title-row">
+                  <h2>Verso v2.0.3</h2>
+                  <span class="dl-pill dl-pill-direct">Latest</span>
+                  <span class="dl-pill dl-pill-notice">Android APK</span>
+                </div>
+                <p class="release-date">Current release</p>
+              </div>
+              <div class="release-actions">
+                <a class="btn primary" href="https://github.com/ShaijoGeorge/Verso/releases/download/v2.0.3/verso-v2.0.3.apk">Download APK</a>
+              </div>
             </div>
-            <p class="release-date">Android Release</p>
-          </div>
-          <div class="release-body">
-            <ul class="release-ul">
-              <li>Added streak freeze protection to help keep your reading streak intact.</li>
-              <li>Improved cross-device cloud sync reliability.</li>
-            </ul>
-          </div>
-        </article>
+            <div class="release-body">
+              <p>Latest Android release with stability refinements and general improvements.</p>
+            </div>
+          </article>
+        </section>
 
-        <article class="release-card">
-          <div class="release-head">
-            <div class="release-title-row">
-              <h2>Verso v2.0.1</h2>
-            </div>
-            <p class="release-date">Android Release</p>
-          </div>
-          <div class="release-body">
-            <p>Refinements and maintenance updates following the v2.0 launch.</p>
-          </div>
-        </article>
+        <section class="release-section" aria-labelledby="olderHeading">
+          <h2 class="release-section-title" id="olderHeading">Previous Versions</h2>
+          <div class="release-list">
+            <article class="release-card">
+              <div class="release-card-top">
+                <div class="release-head">
+                  <div class="release-title-row">
+                    <h3>Verso v2.0.2</h3>
+                    <span class="dl-pill dl-pill-notice">Android APK</span>
+                  </div>
+                  <p class="release-date">Previous release</p>
+                </div>
+              </div>
+              <div class="release-body">
+                <ul class="release-ul">
+                  <li>Added streak freeze protection to help keep your reading streak intact.</li>
+                  <li>Improved cross-device cloud sync reliability.</li>
+                </ul>
+              </div>
+            </article>
 
-        <article class="release-card">
-          <div class="release-head">
-            <div class="release-title-row">
-              <h2>Verso v2.0.0</h2>
-            </div>
-            <p class="release-date">Android Release</p>
+            <article class="release-card">
+              <div class="release-card-top">
+                <div class="release-head">
+                  <div class="release-title-row">
+                    <h3>Verso v2.0.1</h3>
+                    <span class="dl-pill dl-pill-notice">Android APK</span>
+                  </div>
+                  <p class="release-date">Previous release</p>
+                </div>
+              </div>
+              <div class="release-body">
+                <p>Refinements and maintenance updates following the v2.0 launch.</p>
+              </div>
+            </article>
+
+            <article class="release-card">
+              <div class="release-card-top">
+                <div class="release-head">
+                  <div class="release-title-row">
+                    <h3>Verso v2.0.0</h3>
+                    <span class="dl-pill dl-pill-notice">Android APK</span>
+                  </div>
+                  <p class="release-date">Previous release</p>
+                </div>
+              </div>
+              <div class="release-body">
+                <p>Major Verso 2.0 release for Android with chapter tracking across all 73 books, daily streaks, and progress analytics.</p>
+              </div>
+            </article>
           </div>
-          <div class="release-body">
-            <p>Major Verso 2.0 release for Android with chapter tracking across all 73 books, daily streaks, and progress analytics.</p>
-          </div>
-        </article>
+        </section>
       </div>
     </div>
   </main>
@@ -153,13 +191,77 @@
 
     (function () {
       const GITHUB_REPO = "ShaijoGeorge/Verso";
-      const CACHE_KEY = "verso-releases-list-v1";
+      const CACHE_KEY = "verso-releases-list-v2";
       const CACHE_TTL_MS = 15 * 60 * 1000;
-      const listEl = document.getElementById("releasesList");
-      if (!listEl) return;
+      const INITIAL_OLDER_LIMIT = 5;
+
+      const containerEl = document.getElementById("releasesContainer");
+      const countEl = document.getElementById("releaseCount");
+      const filterInput = document.getElementById("releaseFilter");
+      if (!containerEl) return;
+
+      let allReleases = [];
+      let showAllOlder = false;
 
       const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
       const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+      function decodeEntities(str) {
+        const map = {
+          "&amp;": "&",
+          "&lt;": "<",
+          "&gt;": ">",
+          "&quot;": "\"",
+          "&#39;": "'",
+          "&apos;": "'",
+          "&nbsp;": " ",
+          "&mdash;": "\u2014",
+          "&ndash;": "\u2013",
+          "&hellip;": "\u2026"
+        };
+        return str.replace(/&(?:#(\d+)|#x([0-9a-fA-F]+)|[a-zA-Z]+);/g, (match, dec, hex) => {
+          const cp = dec ? Number(dec) : hex ? parseInt(hex, 16) : -1;
+          if (cp >= 0 && cp <= 0x10FFFF) {
+            try { return String.fromCodePoint(cp); } catch { return ""; }
+          }
+          return Object.prototype.hasOwnProperty.call(map, match) ? map[match] : match;
+        });
+      }
+
+      function stripEmojis(str) {
+        return str
+          .replace(/[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D\u20E3]/gu, "")
+          .replace(/[ \t]{2,}/g, " ")
+          .trim();
+      }
+
+      function cleanInline(text) {
+        let s = stripEmojis(text);
+        s = s
+          .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .replace(/\*\*(.+?)\*\*/g, "$1")
+          .replace(/__(.+?)__/g, "$1")
+          .replace(/~~(.+?)~~/g, "$1")
+          .replace(/`([^`]+)`/g, "$1")
+          .replace(/(^|\s)\*([^*]+)\*(?=\s|$|[.,;:!?])/g, "$1$2")
+          .replace(/(^|\s)_([^_]+)_(?=\s|$|[.,;:!?])/g, "$1$2")
+          .replace(/^>\s?/, "");
+        return stripEmojis(s);
+      }
+
+      function normalizeRawBody(raw) {
+        let s = String(raw || "");
+        s = s.replace(/<!--[\s\S]*?-->/g, "");
+        s = s.replace(/<br\s*\/?>/gi, "\n");
+        s = s.replace(/<hr\s*\/?>/gi, "\n");
+        s = s.replace(/<\/?(?:p|div|section|article|blockquote|tr|table|thead|tbody|ul|ol|details|summary)[^>]*>/gi, "\n");
+        s = s.replace(/<li[^>]*>/gi, "\n- ").replace(/<\/li>/gi, "\n");
+        s = s.replace(/<h[1-6][^>]*>/gi, "\n### ").replace(/<\/h[1-6]>/gi, "\n");
+        s = s.replace(/<[^>]+>/g, "");
+        s = decodeEntities(s);
+        return s;
+      }
 
       function formatDate(iso) {
         if (!iso) return "";
@@ -172,19 +274,17 @@
         }).format(d);
       }
 
-      function stripInlineMarkdown(text) {
-        return text
-          .replace(/\*\*(.+?)\*\*/g, "$1")
-          .replace(/__(.+?)__/g, "$1")
-          .replace(/`([^`]+)`/g, "$1")
-          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-          .trim();
+      function formatSize(bytes) {
+        if (typeof bytes !== "number" || bytes <= 0) return "";
+        const mb = bytes / (1024 * 1024);
+        return `${mb.toFixed(1)} MB`;
       }
 
       function buildBodyNodes(rawBody) {
         const container = document.createElement("div");
         container.className = "release-body";
-        const lines = (rawBody || "").split(/\r?\n/);
+        const normalized = normalizeRawBody(rawBody);
+        const lines = normalized.split(/\r?\n/);
         let currentList = null;
 
         const flushList = () => {
@@ -200,95 +300,257 @@
             flushList();
             continue;
           }
-          const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+          if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+            flushList();
+            continue;
+          }
+          if (/^Full Changelog\s*:?/i.test(line) || /^https?:\/\/github\.com\//i.test(line)) {
+            flushList();
+            continue;
+          }
+
+          const bulletMatch = line.match(/^(?:[-*+\u2022]|\d+\.)\s+(.+)$/);
           if (bulletMatch) {
+            const text = cleanInline(bulletMatch[1]);
+            if (!text) continue;
             if (!currentList) {
               currentList = document.createElement("ul");
               currentList.className = "release-ul";
             }
             const li = document.createElement("li");
-            li.textContent = stripInlineMarkdown(bulletMatch[1]);
+            li.textContent = text;
             currentList.appendChild(li);
             continue;
           }
 
           flushList();
-          const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+          const headingMatch = line.match(/^#{1,6}\s+(.+)$/);
           if (headingMatch) {
-            const h = document.createElement("h3");
+            const headingText = cleanInline(headingMatch[1]);
+            if (!headingText) continue;
+            const h = document.createElement("h4");
             h.className = "release-subhead";
-            h.textContent = stripInlineMarkdown(headingMatch[1]);
+            h.textContent = headingText;
             container.appendChild(h);
             continue;
           }
 
+          const paraText = cleanInline(line);
+          if (!paraText) continue;
           const p = document.createElement("p");
-          p.textContent = stripInlineMarkdown(line);
+          p.textContent = paraText;
           container.appendChild(p);
         }
 
         flushList();
         if (!container.hasChildNodes()) {
           const p = document.createElement("p");
-          p.textContent = "Bug fixes and general improvements.";
+          p.textContent = "Stability improvements and bug fixes.";
           container.appendChild(p);
         }
         return container;
       }
 
-      function renderReleases(releases) {
-        if (!Array.isArray(releases) || releases.length === 0) return;
+      function createReleaseCard(rel, isLatest) {
+        const card = document.createElement("article");
+        card.className = isLatest ? "release-card release-card-latest" : "release-card";
+
+        const top = document.createElement("div");
+        top.className = "release-card-top";
+
+        const head = document.createElement("div");
+        head.className = "release-head";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "release-title-row";
+
+        const heading = document.createElement(isLatest ? "h2" : "h3");
+        heading.textContent = rel.title;
+        titleRow.appendChild(heading);
+
+        if (isLatest) {
+          const latestPill = document.createElement("span");
+          latestPill.className = "dl-pill dl-pill-direct";
+          latestPill.textContent = "Latest";
+          titleRow.appendChild(latestPill);
+        }
+
+        if (rel.tag && rel.title.toLowerCase().indexOf(rel.tag.toLowerCase()) === -1) {
+          const tagPill = document.createElement("span");
+          tagPill.className = "dl-pill dl-pill-notice";
+          tagPill.textContent = rel.tag;
+          titleRow.appendChild(tagPill);
+        }
+
+        const platformPill = document.createElement("span");
+        platformPill.className = "dl-pill dl-pill-notice";
+        platformPill.textContent = "Android APK";
+        titleRow.appendChild(platformPill);
+
+        head.appendChild(titleRow);
+
+        const metaParts = [];
+        const dateText = formatDate(rel.publishedAt);
+        if (dateText) metaParts.push(`Released ${dateText}`);
+        const sizeText = formatSize(rel.apkSize);
+        if (sizeText) metaParts.push(sizeText);
+        if (metaParts.length > 0) {
+          const metaEl = document.createElement("p");
+          metaEl.className = "release-date";
+          metaEl.textContent = metaParts.join(" \u2022 ");
+          head.appendChild(metaEl);
+        }
+
+        top.appendChild(head);
+
+        if (rel.apkUrl) {
+          const actions = document.createElement("div");
+          actions.className = "release-actions";
+          const dl = document.createElement("a");
+          dl.className = isLatest ? "btn primary" : "btn ghost btn-sm";
+          dl.href = rel.apkUrl;
+          dl.textContent = isLatest ? "Download APK" : `Download ${rel.tag || "APK"}`;
+          dl.setAttribute("aria-label", `Download ${rel.title} Android APK`);
+          actions.appendChild(dl);
+          top.appendChild(actions);
+        }
+
+        card.appendChild(top);
+        card.appendChild(buildBodyNodes(rel.body));
+        return card;
+      }
+
+      function renderView() {
+        const query = filterInput ? filterInput.value.trim().toLowerCase() : "";
+        const filtered = query
+          ? allReleases.filter(r =>
+              r.title.toLowerCase().includes(query) ||
+              r.tag.toLowerCase().includes(query) ||
+              r.plainSearchText.includes(query)
+            )
+          : allReleases;
+
+        if (countEl) {
+          const n = filtered.length;
+          countEl.textContent = `${n} ${n === 1 ? "release" : "releases"}`;
+        }
+
         const frag = document.createDocumentFragment();
 
-        releases.forEach((rel, idx) => {
-          const card = document.createElement("article");
-          card.className = "release-card";
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "release-empty";
 
-          const head = document.createElement("div");
-          head.className = "release-head";
+          const msg = document.createElement("p");
+          msg.textContent = `No releases match "${filterInput.value.trim()}".`;
+          empty.appendChild(msg);
 
-          const titleRow = document.createElement("div");
-          titleRow.className = "release-title-row";
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "btn ghost btn-sm";
+          clearBtn.textContent = "Clear filter";
+          clearBtn.addEventListener("click", () => {
+            filterInput.value = "";
+            renderView();
+            filterInput.focus();
+          });
+          empty.appendChild(clearBtn);
+          frag.appendChild(empty);
+          containerEl.replaceChildren(frag);
+          return;
+        }
 
-          const title = document.createElement("h2");
-          title.textContent = rel.title;
-          titleRow.appendChild(title);
+        const latestItem = !query ? filtered[0] : null;
+        const olderItems = !query ? filtered.slice(1) : filtered;
 
-          if (idx === 0) {
-            const pill = document.createElement("span");
-            pill.className = "dl-pill dl-pill-direct";
-            pill.textContent = "Latest";
-            titleRow.appendChild(pill);
+        if (latestItem) {
+          const latestSection = document.createElement("section");
+          latestSection.className = "release-section";
+          latestSection.setAttribute("aria-label", "Latest release");
+          latestSection.appendChild(createReleaseCard(latestItem, true));
+          frag.appendChild(latestSection);
+        }
+
+        if (olderItems.length > 0) {
+          const olderSection = document.createElement("section");
+          olderSection.className = "release-section";
+
+          if (!query) {
+            const h2 = document.createElement("h2");
+            h2.className = "release-section-title";
+            h2.textContent = "Previous Versions";
+            olderSection.appendChild(h2);
           }
 
-          head.appendChild(titleRow);
+          const list = document.createElement("div");
+          list.className = "release-list";
 
-          const dateText = formatDate(rel.publishedAt);
-          if (dateText) {
-            const dateEl = document.createElement("p");
-            dateEl.className = "release-date";
-            dateEl.textContent = "Released on " + dateText;
-            head.appendChild(dateEl);
+          const visibleOlder = query || showAllOlder
+            ? olderItems
+            : olderItems.slice(0, INITIAL_OLDER_LIMIT);
+
+          visibleOlder.forEach(item => {
+            const isTopLatest = allReleases.length > 0 && item === allReleases[0];
+            list.appendChild(createReleaseCard(item, isTopLatest));
+          });
+          olderSection.appendChild(list);
+
+          if (!query && !showAllOlder && olderItems.length > INITIAL_OLDER_LIMIT) {
+            const moreWrap = document.createElement("div");
+            moreWrap.className = "release-more";
+            const moreBtn = document.createElement("button");
+            moreBtn.type = "button";
+            moreBtn.className = "btn ghost";
+            moreBtn.textContent = `Show all ${olderItems.length} previous versions`;
+            moreBtn.addEventListener("click", () => {
+              showAllOlder = true;
+              renderView();
+            });
+            moreWrap.appendChild(moreBtn);
+            olderSection.appendChild(moreWrap);
           }
 
-          card.appendChild(head);
-          card.appendChild(buildBodyNodes(rel.body));
+          frag.appendChild(olderSection);
+        }
 
-          if (idx === 0 && rel.apkUrl) {
-            const actions = document.createElement("div");
-            actions.className = "release-actions";
-            const dl = document.createElement("a");
-            dl.className = "btn primary";
-            dl.href = rel.apkUrl;
-            dl.textContent = "Download APK";
-            actions.appendChild(dl);
-            card.appendChild(actions);
-          }
+        containerEl.replaceChildren(frag);
+      }
 
-          frag.appendChild(card);
+      function normalizeItems(rawItems) {
+        return rawItems.map(r => {
+          const title = stripEmojis(r.title || r.tag || "Update") || r.tag || "Update";
+          const plainSearchText = stripEmojis(normalizeRawBody(r.body || "")).toLowerCase();
+          return {
+            title,
+            tag: stripEmojis(r.tag || ""),
+            publishedAt: r.publishedAt || "",
+            body: r.body || "",
+            apkUrl: r.apkUrl || "",
+            apkSize: typeof r.apkSize === "number" ? r.apkSize : 0,
+            plainSearchText
+          };
         });
+      }
 
-        listEl.replaceChildren(frag);
+      if (filterInput) {
+        filterInput.addEventListener("input", () => {
+          if (allReleases.length > 0) {
+            renderView();
+            return;
+          }
+          // Filter static fallback cards if GitHub API hasn't loaded
+          const q = filterInput.value.trim().toLowerCase();
+          const cards = containerEl.querySelectorAll(".release-card");
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const match = !q || card.textContent.toLowerCase().includes(q);
+            card.hidden = !match;
+            if (match) visibleCount++;
+          });
+          if (countEl) {
+            countEl.textContent = `${visibleCount} ${visibleCount === 1 ? "release" : "releases"}`;
+          }
+        });
       }
 
       async function loadReleases() {
@@ -297,12 +559,13 @@
           if (cachedRaw) {
             const cached = JSON.parse(cachedRaw);
             if (cached && Array.isArray(cached.items) && Date.now() - cached.ts < CACHE_TTL_MS) {
-              renderReleases(cached.items);
+              allReleases = normalizeItems(cached.items);
+              renderView();
               return;
             }
           }
 
-          const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=10`, {
+          const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=30`, {
             headers: { Accept: "application/vnd.github.v3+json" }
           });
           if (!res.ok) return;
@@ -317,14 +580,17 @@
               const apk = assets.find(a => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"));
               return {
                 title: (r.name || r.tag_name || "Update").trim(),
+                tag: (r.tag_name || "").trim(),
                 publishedAt: r.published_at || "",
                 body: r.body || "",
-                apkUrl: apk && apk.browser_download_url ? apk.browser_download_url : ""
+                apkUrl: apk && apk.browser_download_url ? apk.browser_download_url : "",
+                apkSize: apk && typeof apk.size === "number" ? apk.size : 0
               };
             });
 
           if (items.length > 0) {
-            renderReleases(items);
+            allReleases = normalizeItems(items);
+            renderView();
             safeSet(CACHE_KEY, JSON.stringify({ items, ts: Date.now() }));
           }
         } catch {
