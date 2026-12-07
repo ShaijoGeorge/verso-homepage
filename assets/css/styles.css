@@ -947,8 +947,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .dl-help summary:hover {
   opacity: 0.85;
 }
+.dl-help:not([open]) summary:hover .dl-help-arrow {
+  transform: translateY(3px);
+}
 .dl-help-arrow {
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(.2,.7,.2,1);
   font-size: 0.95rem;
 }
 .dl-help[open] .dl-help-arrow {
@@ -962,20 +965,42 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   border: 1px solid var(--line);
 }
 .dl-steps-list {
+  position: relative;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   padding: 0;
 }
 .dl-steps-list li {
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: flex-start;
   font-size: 0.88rem;
+  padding: 8px 10px;
+  margin-inline: -10px;
+  border-radius: 10px;
+  transition: background 0.25s ease, transform 0.25s cubic-bezier(.2,.7,.2,1);
+}
+.dl-steps-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 34px;
+  bottom: -16px;
+  width: 2px;
+  background: color-mix(in srgb, var(--gold) 32%, var(--line));
+  border-radius: 2px;
+}
+.dl-steps-list li:hover {
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  transform: translateX(4px);
 }
 .step-num {
+  position: relative;
+  z-index: 1;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -988,6 +1013,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
+  transition: transform 0.25s cubic-bezier(.2,.7,.2,1), box-shadow 0.25s ease;
+}
+.dl-steps-list li:hover .step-num {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent);
 }
 .dl-step-title {
   display: block;

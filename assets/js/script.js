@@ -584,9 +584,17 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
         if (items.length) {
           gsap.fromTo(
             items,
-            { x: -8, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.35, stagger: 0.06, delay: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
+            { x: -10, y: 8, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 0.4, stagger: 0.08, delay: 0.06, ease: "power3.out", clearProps: "transform,opacity" }
           );
+          const badges = content.querySelectorAll(".step-num");
+          if (badges.length) {
+            gsap.fromTo(
+              badges,
+              { scale: 0.4, opacity: 0 },
+              { scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, delay: 0.08, ease: "back.out(2.2)", clearProps: "transform,opacity" }
+            );
+          }
         }
       }
     });
