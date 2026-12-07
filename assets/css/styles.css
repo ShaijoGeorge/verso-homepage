@@ -182,9 +182,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .t-streak h3, .t-streak p, .t-streak .big { color: var(--on-gold); }
 .t-streak p { opacity: 0.8; }
 .t-streak .big { font-family: var(--serif); font-weight: 700; font-size: clamp(5rem, 11vw, 8rem); line-height: 0.9; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
-.t-charts, .t-sync, .t-remind { grid-column: span 2; }
+.t-charts, .t-sync, .t-remind, .t-lang, .t-accounts, .t-share { grid-column: span 2; }
 .t-theme { grid-column: span 3; }
 .t-auth { grid-column: span 3; }
+
+.canon-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.canon-pill {
+  padding: 4px 11px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold-text);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+.lang-preview {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+}
+.lang-preview span {
+  padding: 6px 12px; border-radius: 10px;
+  background: var(--cell); color: var(--text);
+  font-size: 0.86rem; font-weight: 600;
+}
 
 /* chapter try-it */
 .try { margin-top: 22px; }
@@ -304,8 +322,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   .nav nav { gap: 18px; }
   .bento { grid-template-columns: 1fr 1fr; }
   .t-track, .t-theme, .t-auth { grid-column: span 2; }
-  .t-streak, .t-charts, .t-sync, .t-remind { grid-column: span 1; }
-  .t-remind { grid-column: span 2; }
+  .t-streak, .t-charts, .t-sync, .t-remind, .t-lang, .t-accounts { grid-column: span 1; }
+  .t-share { grid-column: span 2; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
