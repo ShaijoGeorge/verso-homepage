@@ -526,7 +526,7 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
   revealOnce(".faq h2", { trigger: ".faq" });
   revealOnce(".faq details", { trigger: ".faq-list", y: 18, duration: 0.55, stagger: 0.05, start: "top 88%" });
   revealOnce(".dl-header > *", { trigger: ".dl-header", stagger: 0.08 });
-  revealOnce(".dl-banner, .dl-card, .download .note", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 88%" });
+  revealOnce(".dl-banner, .dl-card", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 88%" });
   revealOnce(".footer-brand, .footer-col, .foot-bottom", { trigger: ".footer", y: 20, stagger: 0.08, start: "top 95%" });
 
   // Smooth GSAP open/close accordions for FAQ & Android install steps
