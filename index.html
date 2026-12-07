@@ -162,14 +162,18 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     try {
-      if (localStorage.getItem("verso-theme") === "light") {
-        document.documentElement.dataset.theme = "light";
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.content = "#f4f1fa";
-      }
       var sq = new URLSearchParams(location.search).get("season");
-      if (sq === "christmas" || (sq !== "off" && new Date().getMonth() === 11)) {
+      var isXmas = sq === "christmas" || (sq !== "off" && new Date().getMonth() === 11);
+      if (isXmas) {
         document.documentElement.dataset.season = "christmas";
+      }
+      var isLight = localStorage.getItem("verso-theme") === "light";
+      if (isLight) {
+        document.documentElement.dataset.theme = "light";
+      }
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) {
+        m.content = isXmas ? (isLight ? "#fcf6ee" : "#1b0c11") : (isLight ? "#f4f1fa" : "#1b1830");
       }
     } catch (e) { }
   </script>
@@ -196,16 +200,16 @@
       </svg>
       <div class="xmas-bulbs">
         <span class="xmas-bulb is-gold"></span>
-        <span class="xmas-bulb is-pine"></span>
         <span class="xmas-bulb is-crimson"></span>
         <span class="xmas-bulb is-warm"></span>
+        <span class="xmas-bulb is-ruby"></span>
         <span class="xmas-bulb is-gold"></span>
-        <span class="xmas-bulb is-pine"></span>
         <span class="xmas-bulb is-crimson"></span>
         <span class="xmas-bulb is-warm"></span>
+        <span class="xmas-bulb is-ruby"></span>
         <span class="xmas-bulb is-gold"></span>
-        <span class="xmas-bulb is-pine"></span>
         <span class="xmas-bulb is-crimson"></span>
+        <span class="xmas-bulb is-warm"></span>
       </div>
     </div>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -283,12 +287,12 @@
         <div class="xmas-banner-card">
           <div class="xmas-wreath" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <circle cx="32" cy="34" r="20" stroke="#3f8f6b" stroke-width="4.5" stroke-dasharray="6 4" opacity="0.9" />
-              <circle cx="32" cy="34" r="15" stroke="#5aa382" stroke-width="2" opacity="0.65" />
-              <circle cx="18" cy="24" r="2.4" fill="#d96b6b" />
-              <circle cx="46" cy="24" r="2.4" fill="#d96b6b" />
-              <circle cx="20" cy="46" r="2.2" fill="#f2c46d" />
-              <circle cx="44" cy="46" r="2.2" fill="#f2c46d" />
+              <circle cx="32" cy="34" r="20" stroke="#c8434f" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.9" />
+              <circle cx="32" cy="34" r="14.5" stroke="#f2c46d" stroke-width="2" opacity="0.82" />
+              <circle cx="17" cy="25" r="2.3" fill="#e45c67" />
+              <circle cx="47" cy="25" r="2.3" fill="#e45c67" />
+              <circle cx="20" cy="46" r="2.1" fill="#f2c46d" />
+              <circle cx="44" cy="46" r="2.1" fill="#f2c46d" />
               <path d="M32 6 L34.6 15.4 L44 18 L34.6 20.6 L32 30 L29.4 20.6 L20 18 L29.4 15.4 Z" fill="#f2c46d" />
             </svg>
           </div>
