@@ -217,13 +217,14 @@
         <div class="journey-steps">
           <div class="journey-intro">
             <h2 id="journeyHeading">Made for quiet,<br>daily momentum.</h2>
-            <p>Scroll through how Verso turns daily Scripture reading into a calm, lasting rhythm.</p>
+            <p>Explore how Verso turns daily Scripture reading into a calm, lasting rhythm.</p>
           </div>
 
           <div class="journey-list" role="tablist" aria-label="Verso walkthrough steps">
             <button class="j-step is-active" type="button" data-step="0" role="tab" aria-selected="true">
               <span class="j-num">01</span>
-              <div>
+              <span class="j-short" aria-hidden="true">Canons</span>
+              <div class="j-copy">
                 <h3>Choose your canon &amp; language</h3>
                 <p>Switch between Catholic, Protestant, and Orthodox canons in English or Malayalam without losing progress.</p>
               </div>
@@ -231,7 +232,8 @@
 
             <button class="j-step" type="button" data-step="1" role="tab" aria-selected="false">
               <span class="j-num">02</span>
-              <div>
+              <span class="j-short" aria-hidden="true">Offline</span>
+              <div class="j-copy">
                 <h3>Check off chapters offline</h3>
                 <p>Mark chapters instantly with zero internet delay, and watch your Testament progress update automatically.</p>
               </div>
@@ -239,7 +241,8 @@
 
             <button class="j-step" type="button" data-step="2" role="tab" aria-selected="false">
               <span class="j-num">03</span>
-              <div>
+              <span class="j-short" aria-hidden="true">Streak</span>
+              <div class="j-copy">
                 <h3>Protect your streak on busy days</h3>
                 <p>Milestone streak freezes step in when life gets hectic, so one missed day never erases your momentum.</p>
               </div>
@@ -247,11 +250,17 @@
 
             <button class="j-step" type="button" data-step="3" role="tab" aria-selected="false">
               <span class="j-num">04</span>
-              <div>
+              <span class="j-short" aria-hidden="true">Themes</span>
+              <div class="j-copy">
                 <h3>Track comfortably day or night</h3>
                 <p>Personalize your tracker with calm color themes, a pure black night mode, and shareable Daily Verse cards.</p>
               </div>
             </button>
+          </div>
+
+          <div class="journey-mobile-detail" id="journeyMobileDetail" aria-live="polite">
+            <h3 id="jMobileTitle">Choose your canon &amp; language</h3>
+            <p id="jMobileDesc">Switch between Catholic, Protestant, and Orthodox canons in English or Malayalam without losing progress.</p>
           </div>
         </div>
 
@@ -317,6 +326,14 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="journey-mobile-nav" aria-label="Step navigation">
+            <button class="j-nav-btn" id="jPrev" type="button" aria-label="Previous feature">&larr; Prev</button>
+            <div class="j-dots" id="jDots" aria-hidden="true">
+              <span class="is-on"></span><span></span><span></span><span></span>
+            </div>
+            <button class="j-nav-btn" id="jNext" type="button" aria-label="Next feature">Next &rarr;</button>
           </div>
         </div>
       </div>

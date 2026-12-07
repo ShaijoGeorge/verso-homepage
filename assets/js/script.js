@@ -190,6 +190,10 @@ const journeyListEl = document.querySelector(".journey-list");
 const jSteps = [...document.querySelectorAll(".j-step")];
 const stPanels = [...document.querySelectorAll(".st-panel")];
 const stagePhone = document.getElementById("stagePhone");
+const jMobileTitle = document.getElementById("jMobileTitle");
+const jMobileDesc = document.getElementById("jMobileDesc");
+const jMobileDetail = document.getElementById("journeyMobileDetail");
+const jDots = [...document.querySelectorAll("#jDots span")];
 let activeStepIdx = 0;
 
 function setJourneyStep(idx) {
@@ -204,6 +208,23 @@ function setJourneyStep(idx) {
     btn.classList.toggle("is-active", on);
     btn.setAttribute("aria-selected", String(on));
   });
+  jDots.forEach((dot, i) => dot.classList.toggle("is-on", i === clamped));
+
+  const activeBtn = jSteps[clamped];
+  if (activeBtn && jMobileTitle && jMobileDesc) {
+    const h3 = activeBtn.querySelector("h3");
+    const p = activeBtn.querySelector("p");
+    if (h3) jMobileTitle.textContent = h3.textContent;
+    if (p) jMobileDesc.textContent = p.textContent;
+    if (jMobileDetail && !reduced && window.gsap) {
+      window.gsap.fromTo(
+        [jMobileTitle, jMobileDesc],
+        { y: 6, opacity: 0.4 },
+        { y: 0, opacity: 1, duration: 0.28, stagger: 0.04, ease: "power2.out", clearProps: "transform,opacity" }
+      );
+    }
+  }
+
   stPanels.forEach((panel, i) => {
     const on = i === clamped;
     panel.classList.toggle("is-active", on);
@@ -215,6 +236,33 @@ function setJourneyStep(idx) {
       );
     }
   });
+}
+
+document.getElementById("jPrev")?.addEventListener("click", () => {
+  setJourneyStep((activeStepIdx + 3) % 4);
+});
+document.getElementById("jNext")?.addEventListener("click", () => {
+  setJourneyStep((activeStepIdx + 1) % 4);
+});
+
+if (stagePhone) {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  stagePhone.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+  stagePhone.addEventListener("touchend", e => {
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      setJourneyStep(dx < 0 ? (activeStepIdx + 1) % 4 : (activeStepIdx + 3) % 4);
+    }
+  }, { passive: true });
 }
 
 // Panel 0: Canon & Language preview

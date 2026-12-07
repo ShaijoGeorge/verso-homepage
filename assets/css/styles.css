@@ -1229,6 +1229,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   padding-top: 3px;
   font-variant-numeric: tabular-nums;
 }
+.j-short,
+.journey-mobile-detail,
+.journey-mobile-nav {
+  display: none;
+}
 .j-step h3 {
   font-size: 1.15rem;
   margin-bottom: 4px;
@@ -1542,14 +1547,144 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 
 @media (max-width: 880px) {
   .journey {
-    padding: 84px 0;
+    min-height: auto;
+    display: block;
+    padding: 72px 0 64px;
   }
   .journey-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 20px;
+  }
+  .journey-intro {
+    margin-bottom: 18px;
+  }
+  .journey-intro p {
+    font-size: 0.96rem;
+  }
+  .journey-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-left: 0;
+  }
+  .journey-list::before,
+  .journey-list::after {
+    display: none;
   }
   .j-step {
-    opacity: 0.82;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    opacity: 0.78;
+  }
+  .j-step.is-active {
+    opacity: 1;
+    background: color-mix(in srgb, var(--gold) 15%, var(--surface));
+    border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  }
+  .j-num {
+    padding-top: 0;
+    font-size: 0.78rem;
+  }
+  .j-short {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .j-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .journey-mobile-detail {
+    display: block;
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .journey-mobile-detail h3 {
+    font-size: 1.12rem;
+    margin-bottom: 5px;
+  }
+  .journey-mobile-detail p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .journey-stage {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .stage-phone {
+    width: min(360px, 100%);
+    min-height: 365px;
+    border-radius: 34px;
+    padding: 8px;
+    touch-action: pan-y;
+  }
+  .stage-screen {
+    min-height: 349px;
+    border-radius: 26px;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .st-seg button {
+    min-height: 40px;
+  }
+  .st-freeze-num {
+    font-size: 2.8rem;
+  }
+  .journey-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(360px, 100%);
+  }
+  .j-nav-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 0.84rem var(--sans);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .j-nav-btn:active {
+    transform: scale(0.96);
+  }
+  .j-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .j-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--cell);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .j-dots span.is-on {
+    width: 22px;
+    background: var(--gold);
   }
 }
 .release-section + .release-section {
