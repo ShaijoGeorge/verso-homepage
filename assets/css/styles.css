@@ -1545,7 +1545,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   color: var(--st-muted);
 }
 
-@media (max-width: 880px) {
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  .nav {
+    backdrop-filter: blur(8px);
+  }
+  .field i.on {
+    box-shadow: none;
+  }
+  .hero-glow {
+    filter: none;
+    animation: none;
+    opacity: 0.55;
+  }
+  .phone {
+    box-shadow: 0 22px 44px -16px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .tile::after,
+  .about-card::after,
+  .dl-card::after,
+  .dl-banner::after {
+    display: none;
+  }
   .journey {
     min-height: auto;
     display: block;

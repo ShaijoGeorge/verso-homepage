@@ -31,6 +31,7 @@ document.querySelectorAll("[data-open-faq]").forEach(a => {
 });
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -68,11 +69,12 @@ resolveLatestApk();
 
 /* ---------- Hero: field of chapters that fill in ---------- */
 const field = document.getElementById("field");
+let lastFieldWidth = window.innerWidth;
 function buildField() {
   field.innerHTML = "";
-  const size = 34;
-  const cols = Math.max(12, Math.floor(window.innerWidth / size));
-  const rows = Math.max(8, Math.floor(window.innerHeight / size));
+  const size = window.innerWidth <= 960 ? 48 : 34;
+  const cols = Math.max(10, Math.floor(window.innerWidth / size));
+  const rows = Math.max(7, Math.floor(window.innerHeight / size));
   field.style.setProperty("--cols", cols);
   const frag = document.createDocumentFragment();
   const cells = [];
@@ -100,7 +102,12 @@ function fillField(cells, cols) {
 }
 buildField();
 let resizeT;
-window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(buildField, 250); });
+window.addEventListener("resize", () => {
+  if (window.innerWidth === lastFieldWidth) return;
+  lastFieldWidth = window.innerWidth;
+  clearTimeout(resizeT);
+  resizeT = setTimeout(buildField, 250);
+});
 
 /* ---------- Phone: ring, bars, mini grid ---------- */
 const phGrid = document.getElementById("phGrid");
@@ -397,13 +404,14 @@ if (navEl) {
   window.addEventListener("scroll", syncNav, { passive: true });
 }
 
-/* ---------- Lenis Smooth Scroll & GSAP ScrollTrigger ---------- */
+/* ---------- Lenis Smooth Scroll (Desktop Fine-Pointer Only) & GSAP ---------- */
 let lenis = null;
 let journeyTrigger = null;
+const useDesktopSmoothScroll = !reduced && !isTouchDevice && window.innerWidth >= 961;
 
-if (!reduced && window.Lenis) {
+if (useDesktopSmoothScroll && window.Lenis) {
   lenis = new window.Lenis({
-    duration: 1.1,
+    duration: 1.05,
     easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true
   });
@@ -432,7 +440,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 jSteps.forEach((btn, idx) => {
   btn.addEventListener("click", () => {
     setJourneyStep(idx);
-    if (journeyTrigger && window.innerWidth >= 881) {
+    if (journeyTrigger && !isTouchDevice && window.innerWidth >= 961) {
       const targetY = journeyTrigger.start + (idx / 3) * (journeyTrigger.end - journeyTrigger.start);
       if (lenis) {
         lenis.scrollTo(targetY);
@@ -443,9 +451,29 @@ jSteps.forEach((btn, idx) => {
   });
 });
 
+// Lightweight scroll progress bar across all devices (RAF-throttled)
+const progressBar = document.querySelector("#scrollProgress span");
+if (progressBar) {
+  let progressTicking = false;
+  const updateProgressBar = () => {
+    progressTicking = false;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+  updateProgressBar();
+  window.addEventListener("scroll", () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgressBar);
+    }
+  }, { passive: true });
+}
+
 if (!reduced && window.gsap && window.ScrollTrigger) {
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   if (lenis) {
     lenis.on("scroll", ScrollTrigger.update);
@@ -453,24 +481,9 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
     gsap.ticker.lagSmoothing(0);
   }
 
-  // Global scroll progress bar under fixed navbar
-  const progressBar = document.querySelector("#scrollProgress span");
-  if (progressBar) {
-    gsap.to(progressBar, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true
-      }
-    });
-  }
-
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 881px)", () => {
-    // Hero subtle depth parallax on scroll
+  mm.add("(min-width: 961px) and (hover: hover) and (pointer: fine)", () => {
+    // Hero subtle depth parallax on scroll (desktop fine pointer only)
     gsap.to(".hero .field", {
       yPercent: 16,
       ease: "none",
@@ -493,7 +506,7 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
       }
     });
 
-    // Pinned 4-step interactive walkthrough
+    // Pinned 4-step interactive walkthrough (desktop fine pointer only)
     if (journeyEl) {
       journeyTrigger = ScrollTrigger.create({
         trigger: journeyEl,
@@ -539,43 +552,72 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
     };
   });
 
-  // Section headlines & content staggered scroll choreography
-  const revealOnce = (selector, vars = {}) => {
-    const els = gsap.utils.toArray(selector);
-    if (!els.length) return;
-    gsap.from(els, {
-      y: vars.y ?? 28,
-      opacity: 0,
-      scale: vars.scale ?? 1,
-      duration: vars.duration ?? 0.7,
-      stagger: vars.stagger ?? 0.08,
+  // Fail-safe IntersectionObserver reveals (never leaves elements stuck at opacity: 0 on mobile/fast scroll)
+  const revealTargets = [
+    ...document.querySelectorAll(
+      ".journey-intro > *, .features h2, .bento .tile, .about-header > *, .story-card, .about-card, .faq h2, .faq details, .dl-header > *, .dl-banner, .dl-card, .footer-brand, .footer-col, .foot-bottom"
+    )
+  ];
+
+  const showRevealEl = (el, delay = 0) => {
+    if (el.dataset.revealed === "1") return;
+    el.dataset.revealed = "1";
+    gsap.to(el, {
+      y: 0,
+      opacity: 1,
+      duration: isTouchDevice ? 0.42 : 0.6,
+      delay,
       ease: "power3.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: vars.trigger || els[0],
-        start: vars.start || "top 85%",
-        once: true
-      }
+      overwrite: "auto",
+      clearProps: "transform,opacity"
     });
   };
 
-  revealOnce(".journey-intro > *", { trigger: ".journey", stagger: 0.1 });
-  revealOnce(".features h2", { trigger: ".features" });
-  revealOnce(".bento .tile", {
-    trigger: ".bento",
-    y: 34,
-    scale: 0.97,
-    stagger: { amount: 0.4, from: "start" },
-    start: "top 82%"
+  const pendingReveal = [];
+  const viewH = window.innerHeight || 800;
+  revealTargets.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top <= viewH * 0.96) {
+      el.dataset.revealed = "1";
+    } else {
+      gsap.set(el, { y: isTouchDevice ? 16 : 24, opacity: 0 });
+      pendingReveal.push(el);
+    }
   });
-  revealOnce(".about-header > *", { trigger: ".about-header", stagger: 0.08 });
-  revealOnce(".story-card", { trigger: ".story-card", y: 30, duration: 0.8 });
-  revealOnce(".about-card", { trigger: ".about-grid", y: 30, stagger: 0.12, start: "top 84%" });
-  revealOnce(".faq h2", { trigger: ".faq" });
-  revealOnce(".faq details", { trigger: ".faq-list", y: 18, duration: 0.55, stagger: 0.05, start: "top 88%" });
-  revealOnce(".dl-header > *", { trigger: ".dl-header", stagger: 0.08 });
-  revealOnce(".dl-banner, .dl-card", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 88%" });
-  revealOnce(".footer-brand, .footer-col, .foot-bottom", { trigger: ".footer", y: 20, stagger: 0.08, start: "top 95%" });
+
+  if (pendingReveal.length && "IntersectionObserver" in window) {
+    const revealIo = new IntersectionObserver(entries => {
+      let batchIdx = 0;
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        showRevealEl(entry.target, Math.min(batchIdx * 0.045, 0.22));
+        batchIdx++;
+        revealIo.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -3% 0px", threshold: 0.01 });
+
+    pendingReveal.forEach(el => revealIo.observe(el));
+
+    // Safety sweep: if fast scroll / anchor jump skips past an element, reveal it immediately
+    let sweepTimer = null;
+    const sweepReveals = () => {
+      const h = window.innerHeight || 800;
+      pendingReveal.forEach(el => {
+        if (el.dataset.revealed === "1") return;
+        if (el.getBoundingClientRect().top <= h * 0.98) {
+          showRevealEl(el, 0);
+          revealIo.unobserve(el);
+        }
+      });
+    };
+    window.addEventListener("scroll", () => {
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(sweepReveals, 140);
+    }, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(sweepReveals, 80));
+  } else {
+    pendingReveal.forEach(el => gsap.set(el, { clearProps: "transform,opacity" }));
+  }
 
   // Smooth GSAP open/close accordions for FAQ & Android install steps
   document.querySelectorAll(".faq details, .dl-help").forEach(details => {
@@ -597,12 +639,11 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
           paddingTop: 0,
           paddingBottom: 0,
           opacity: 0,
-          duration: 0.3,
+          duration: 0.28,
           ease: "power2.inOut",
           onComplete: () => {
             details.open = false;
             gsap.set(content, { clearProps: "height,marginTop,paddingTop,paddingBottom,opacity,overflow" });
-            ScrollTrigger.refresh();
           }
         });
       } else {
@@ -620,11 +661,10 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
           paddingTop: targetPt,
           paddingBottom: targetPb,
           opacity: 1,
-          duration: 0.38,
+          duration: 0.34,
           ease: "power3.out",
           onComplete: () => {
             gsap.set(content, { clearProps: "height,marginTop,paddingTop,paddingBottom,opacity,overflow" });
-            ScrollTrigger.refresh();
           }
         });
 
@@ -633,14 +673,14 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
           gsap.fromTo(
             items,
             { x: -10, y: 8, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.4, stagger: 0.08, delay: 0.06, ease: "power3.out", clearProps: "transform,opacity" }
+            { x: 0, y: 0, opacity: 1, duration: 0.35, stagger: 0.07, delay: 0.05, ease: "power3.out", clearProps: "transform,opacity" }
           );
           const badges = content.querySelectorAll(".step-num");
           if (badges.length) {
             gsap.fromTo(
               badges,
               { scale: 0.4, opacity: 0 },
-              { scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, delay: 0.08, ease: "back.out(2.2)", clearProps: "transform,opacity" }
+              { scale: 1, opacity: 1, duration: 0.4, stagger: 0.07, delay: 0.07, ease: "back.out(2.2)", clearProps: "transform,opacity" }
             );
           }
         }
@@ -649,7 +689,7 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
   });
 
   // Cursor spotlight on cards & ambient hero glow tracking for fine pointers
-  if (window.matchMedia("(pointer: fine)").matches) {
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".bento .tile, .about-card, .dl-card, .dl-banner").forEach(card => {
       card.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect();
