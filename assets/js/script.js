@@ -186,6 +186,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Interactive Pinned Walkthrough (#journey) ---------- */
 const journeyEl = document.getElementById("journey");
+const journeyListEl = document.querySelector(".journey-list");
 const jSteps = [...document.querySelectorAll(".j-step")];
 const stPanels = [...document.querySelectorAll(".st-panel")];
 const stagePhone = document.getElementById("stagePhone");
@@ -193,6 +194,9 @@ let activeStepIdx = 0;
 
 function setJourneyStep(idx) {
   const clamped = Math.max(0, Math.min(3, idx));
+  if (journeyListEl) {
+    journeyListEl.style.setProperty("--j-progress", String((clamped + 1) / 4));
+  }
   if (clamped === activeStepIdx && jSteps[clamped]?.classList.contains("is-active")) return;
   activeStepIdx = clamped;
   jSteps.forEach((btn, i) => {
@@ -201,7 +205,15 @@ function setJourneyStep(idx) {
     btn.setAttribute("aria-selected", String(on));
   });
   stPanels.forEach((panel, i) => {
-    panel.classList.toggle("is-active", i === clamped);
+    const on = i === clamped;
+    panel.classList.toggle("is-active", on);
+    if (on && !reduced && window.gsap) {
+      window.gsap.fromTo(
+        panel.children,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, stagger: 0.05, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity" }
+      );
+    }
   });
 }
 
@@ -314,213 +326,31 @@ document.querySelectorAll("[data-ptheme]").forEach(btn => {
   });
 });
 
-/* ---------- 3D Biblical Stories Chronicle (#stories) ---------- */
-const STORIES = [
-  {
-    ref: "Genesis 1 \u2022 Creation",
-    quote: "\u201CAnd God said, Let there be light, and there was light.\u201D",
-    desc: "Where every reading plan begins. Watch darkness give way to morning light across fifty foundational chapters.",
-    floatLabel: "Genesis 1:3",
-    chapterLabel: "Genesis 1"
-  },
-  {
-    ref: "Exodus 14 \u2022 Deliverance",
-    quote: "\u201CDo not be afraid. Stand firm and you will see the deliverance the Lord will bring you today.\u201D",
-    desc: "A reminder to step forward in faith even when the road ahead feels impossible.",
-    floatLabel: "Exodus 14:13",
-    chapterLabel: "Exodus 14"
-  },
-  {
-    ref: "Psalm 23 \u2022 Still Waters",
-    quote: "\u201CHe leads me beside quiet waters, he refreshes my soul.\u201D",
-    desc: "Return to quiet pastures in the middle of a noisy week \u2014 one calm psalm at a time.",
-    floatLabel: "Psalm 23:2\u20133",
-    chapterLabel: "Psalm 23"
-  },
-  {
-    ref: "John 1 \u2022 The Living Word",
-    quote: "\u201CThe light shines in the darkness, and the darkness has not overcome it.\u201D",
-    desc: "Step into the Gospels and trace the story of grace chapter by chapter.",
-    floatLabel: "John 1:5",
-    chapterLabel: "John 1"
-  }
-];
-
-const storiesEl = document.getElementById("stories");
-const storyTabs = [...document.querySelectorAll(".st-tab")];
-const storyArts = [...document.querySelectorAll(".story-art")];
-const storyRefEl = document.getElementById("storyRef");
-const storyQuoteEl = document.getElementById("storyQuote");
-const storyDescEl = document.getElementById("storyDesc");
-const storyFloatLabelEl = document.getElementById("storyFloatLabel");
-const storyMarkBtn = document.getElementById("storyMarkBtn");
-const storyMarkedCountEl = document.getElementById("storyMarkedCount");
-const storySealEl = document.getElementById("storySeal");
-const storyFrameEl = document.getElementById("storyFrame");
-
-const STORY_KEY = "verso-story-reads";
-let activeStoryIdx = 0;
-let markedStories = [];
-try { markedStories = JSON.parse(safeGet(STORY_KEY) || "[]"); } catch { markedStories = []; }
-if (!Array.isArray(markedStories)) markedStories = [];
-
-function syncStoryReadUi() {
-  const s = STORIES[activeStoryIdx];
-  const isMarked = markedStories.includes(activeStoryIdx);
-  if (storyMarkBtn && s) {
-    storyMarkBtn.setAttribute("aria-pressed", String(isMarked));
-    storyMarkBtn.textContent = isMarked ? `${s.chapterLabel} marked read` : `Mark ${s.chapterLabel} read`;
-  }
-  if (storySealEl) storySealEl.classList.toggle("is-visible", isMarked);
-  if (storyMarkedCountEl) {
-    storyMarkedCountEl.textContent = `${markedStories.length} of ${STORIES.length} marked`;
+// Account pills micro-interaction in Bento grid
+const acctPills = [...document.querySelectorAll(".acct-pill")];
+if (acctPills.length > 1) {
+  const acctTile = document.querySelector(".t-accounts");
+  let acctIdx = 0;
+  const swapAcct = () => {
+    acctIdx = (acctIdx + 1) % acctPills.length;
+    acctPills.forEach((p, i) => p.classList.toggle("is-on", i === acctIdx));
+  };
+  if (acctTile) {
+    acctTile.addEventListener("mouseenter", swapAcct);
+    acctTile.addEventListener("click", swapAcct);
   }
 }
 
-function setStory(idx) {
-  const clamped = Math.max(0, Math.min(STORIES.length - 1, idx));
-  const changed = clamped !== activeStoryIdx;
-  activeStoryIdx = clamped;
-  const s = STORIES[clamped];
-  if (!s) return;
-
-  storyTabs.forEach((t, i) => {
-    const on = i === clamped;
-    t.classList.toggle("is-active", on);
-    t.setAttribute("aria-selected", String(on));
-  });
-  storyArts.forEach((img, i) => img.classList.toggle("is-active", i === clamped));
-
-  if (storyRefEl) storyRefEl.textContent = s.ref;
-  if (storyQuoteEl) storyQuoteEl.textContent = s.quote;
-  if (storyDescEl) storyDescEl.textContent = s.desc;
-  if (storyFloatLabelEl) storyFloatLabelEl.textContent = s.floatLabel;
-  syncStoryReadUi();
-
-  if (changed && !reduced && window.gsap && storyQuoteEl) {
-    window.gsap.fromTo(
-      [storyRefEl, storyQuoteEl, storyDescEl],
-      { opacity: 0.35, y: 8 },
-      { opacity: 1, y: 0, duration: 0.4, stagger: 0.04, ease: "power2.out", overwrite: true }
-    );
-  }
-}
-
-if (storyMarkBtn) {
-  storyMarkBtn.addEventListener("click", () => {
-    const exists = markedStories.includes(activeStoryIdx);
-    if (exists) {
-      markedStories = markedStories.filter(i => i !== activeStoryIdx);
-    } else {
-      markedStories = [...markedStories, activeStoryIdx];
-    }
-    safeSet(STORY_KEY, JSON.stringify(markedStories));
-    syncStoryReadUi();
-
-    // Sync Genesis 1 directly with the Genesis 50-chapter demo below
-    if (activeStoryIdx === 0 && chapters && chapters.firstElementChild) {
-      chapters.firstElementChild.setAttribute("aria-pressed", exists ? "false" : "true");
-      update();
-    }
-  });
-}
-syncStoryReadUi();
-
-/* ---------- Three.js Sacred Gold Particle Canvas (#storiesCanvas) ---------- */
-const storiesCanvas = document.getElementById("storiesCanvas");
-if (!reduced && window.THREE && storiesCanvas && storiesEl) {
-  const THREE = window.THREE;
-  const renderer = new THREE.WebGLRenderer({ canvas: storiesCanvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-  camera.position.z = 12;
-
-  // Soft radial glow sprite generated cleanly in memory
-  const dotCanvas = document.createElement("canvas");
-  dotCanvas.width = 64;
-  dotCanvas.height = 64;
-  const dctx = dotCanvas.getContext("2d");
-  const grad = dctx.createRadialGradient(32, 32, 2, 32, 32, 32);
-  grad.addColorStop(0, "rgba(242, 196, 109, 1)");
-  grad.addColorStop(0.45, "rgba(242, 196, 109, 0.45)");
-  grad.addColorStop(1, "rgba(242, 196, 109, 0)");
-  dctx.fillStyle = grad;
-  dctx.fillRect(0, 0, 64, 64);
-  const particleTex = new THREE.CanvasTexture(dotCanvas);
-
-  const count = 150;
-  const positions = new Float32Array(count * 3);
-  const speeds = new Float32Array(count);
-  for (let i = 0; i < count; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 24;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
-    speeds[i] = 0.002 + Math.random() * 0.004;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const material = new THREE.PointsMaterial({
-    size: 0.34,
-    map: particleTex,
-    transparent: true,
-    opacity: 0.72,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-  const points = new THREE.Points(geometry, material);
-  scene.add(points);
-
-  let targetRotX = 0;
-  let targetRotY = 0;
-  let storiesVisible = false;
-  let rafId = null;
-
-  function resizeThree() {
-    const w = storiesEl.clientWidth || window.innerWidth;
-    const h = storiesEl.clientHeight || window.innerHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-  }
-  resizeThree();
-  window.addEventListener("resize", resizeThree);
-
-  storiesEl.addEventListener("pointermove", e => {
-    const nx = (e.clientX / window.innerWidth - 0.5) * 0.25;
-    const ny = (e.clientY / window.innerHeight - 0.5) * 0.18;
-    targetRotY = nx;
-    targetRotX = -ny;
-  });
-
-  function renderThree() {
-    if (!storiesVisible) { rafId = null; return; }
-    const pos = geometry.attributes.position.array;
-    for (let i = 0; i < count; i++) {
-      pos[i * 3 + 1] += speeds[i];
-      if (pos[i * 3 + 1] > 7.5) pos[i * 3 + 1] = -7.5;
-    }
-    geometry.attributes.position.needsUpdate = true;
-    points.rotation.y += (targetRotY - points.rotation.y) * 0.04;
-    points.rotation.x += (targetRotX - points.rotation.x) * 0.04;
-    renderer.render(scene, camera);
-    rafId = requestAnimationFrame(renderThree);
-  }
-
-  const threeObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      storiesVisible = entry.isIntersecting;
-      if (storiesVisible && !rafId) renderThree();
-    });
-  }, { threshold: 0.05 });
-  threeObserver.observe(storiesEl);
+// Scrolled navbar elevation
+const navEl = document.querySelector(".nav");
+if (navEl) {
+  const syncNav = () => navEl.classList.toggle("is-scrolled", window.scrollY > 24);
+  syncNav();
+  window.addEventListener("scroll", syncNav, { passive: true });
 }
 
 /* ---------- Lenis Smooth Scroll & GSAP ScrollTrigger ---------- */
 let lenis = null;
-let storiesTrigger = null;
 let journeyTrigger = null;
 
 if (!reduced && window.Lenis) {
@@ -550,23 +380,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     scrollToTarget(target, href === "#top" ? 0 : -72);
   });
 });
-
-function jumpToStory(idx) {
-  const clamped = (idx + STORIES.length) % STORIES.length;
-  setStory(clamped);
-  if (storiesTrigger && window.innerWidth >= 881) {
-    const targetY = storiesTrigger.start + (clamped / (STORIES.length - 1)) * (storiesTrigger.end - storiesTrigger.start);
-    if (lenis) {
-      lenis.scrollTo(targetY);
-    } else {
-      window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
-    }
-  }
-}
-
-storyTabs.forEach((tab, idx) => tab.addEventListener("click", () => jumpToStory(idx)));
-document.getElementById("storyPrev")?.addEventListener("click", () => jumpToStory(activeStoryIdx - 1));
-document.getElementById("storyNext")?.addEventListener("click", () => jumpToStory(activeStoryIdx + 1));
 
 jSteps.forEach((btn, idx) => {
   btn.addEventListener("click", () => {
@@ -632,26 +445,6 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
       }
     });
 
-    // Pinned 4-story Biblical Chronicle
-    if (storiesEl) {
-      storiesTrigger = ScrollTrigger.create({
-        trigger: storiesEl,
-        start: "top top",
-        end: "+=2000",
-        pin: true,
-        scrub: 0.45,
-        snap: {
-          snapTo: [0, 0.3333, 0.6666, 1],
-          duration: { min: 0.2, max: 0.45 },
-          ease: "power2.out"
-        },
-        onUpdate(self) {
-          const idx = Math.min(STORIES.length - 1, Math.floor(self.progress * (STORIES.length - 0.001)));
-          setStory(idx);
-        }
-      });
-    }
-
     // Pinned 4-step interactive walkthrough
     if (journeyEl) {
       journeyTrigger = ScrollTrigger.create({
@@ -666,6 +459,9 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
           ease: "power2.out"
         },
         onUpdate(self) {
+          if (journeyListEl) {
+            journeyListEl.style.setProperty("--j-progress", String(0.15 + self.progress * 0.85));
+          }
           const step = Math.min(3, Math.floor(self.progress * 3.999));
           setJourneyStep(step);
         }
@@ -673,10 +469,12 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
 
       gsap.fromTo(
         "#stagePhone",
-        { y: 12, rotate: -1 },
+        { y: 14, rotate: -1.5, rotateY: -4, transformPerspective: 1000 },
         {
-          y: -10,
-          rotate: 1,
+          y: -12,
+          rotate: 1.5,
+          rotateY: 4,
+          transformPerspective: 1000,
           ease: "none",
           scrollTrigger: {
             trigger: journeyEl,
@@ -689,26 +487,66 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
     }
 
     return () => {
-      storiesTrigger = null;
       journeyTrigger = null;
     };
   });
 
-  // 3D pointer tilt for Biblical Stories frame & subtle magnetic pull on primary buttons
+  // Section headlines & content staggered scroll choreography
+  const revealOnce = (selector, vars = {}) => {
+    const els = gsap.utils.toArray(selector);
+    if (!els.length) return;
+    gsap.from(els, {
+      y: vars.y ?? 28,
+      opacity: 0,
+      scale: vars.scale ?? 1,
+      duration: vars.duration ?? 0.7,
+      stagger: vars.stagger ?? 0.08,
+      ease: "power3.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: {
+        trigger: vars.trigger || els[0],
+        start: vars.start || "top 85%",
+        once: true
+      }
+    });
+  };
+
+  revealOnce(".journey-intro > *", { trigger: ".journey", stagger: 0.1 });
+  revealOnce(".features h2", { trigger: ".features" });
+  revealOnce(".bento .tile", {
+    trigger: ".bento",
+    y: 34,
+    scale: 0.97,
+    stagger: { amount: 0.4, from: "start" },
+    start: "top 82%"
+  });
+  revealOnce(".about-header > *", { trigger: ".about-header", stagger: 0.08 });
+  revealOnce(".story-card", { trigger: ".story-card", y: 30, duration: 0.8 });
+  revealOnce(".about-card", { trigger: ".about-grid", y: 30, stagger: 0.12, start: "top 84%" });
+  revealOnce(".faq h2", { trigger: ".faq" });
+  revealOnce(".faq details", { trigger: ".faq-list", y: 18, duration: 0.55, stagger: 0.05, start: "top 85%" });
+  revealOnce(".dl-header > *", { trigger: ".dl-header", stagger: 0.08 });
+  revealOnce(".dl-banner, .dl-card", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 85%" });
+  revealOnce(".footer-content > *", { trigger: ".footer", y: 20, stagger: 0.1, start: "top 92%" });
+
+  // Cursor spotlight on cards & ambient hero glow tracking for fine pointers
   if (window.matchMedia("(pointer: fine)").matches) {
-    if (storyFrameEl) {
-      const rotX = gsap.quickTo(storyFrameEl, "rotateX", { duration: 0.45, ease: "power3.out" });
-      const rotY = gsap.quickTo(storyFrameEl, "rotateY", { duration: 0.45, ease: "power3.out" });
-      storyFrameEl.addEventListener("pointermove", e => {
-        const r = storyFrameEl.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        rotY(px * 10);
-        rotX(-py * 8);
+    document.querySelectorAll(".bento .tile, .about-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
-      storyFrameEl.addEventListener("pointerleave", () => {
-        rotX(0);
-        rotY(0);
+    });
+
+    const heroEl = document.querySelector(".hero");
+    const heroGlow = document.getElementById("heroGlow");
+    if (heroEl && heroGlow) {
+      heroEl.addEventListener("pointermove", e => {
+        const r = heroEl.getBoundingClientRect();
+        const xOff = ((e.clientX - r.left) / r.width - 0.5) * 32;
+        const yOff = ((e.clientY - r.top) / r.height - 0.5) * 24;
+        gsap.to(heroGlow, { x: xOff, y: yOff, duration: 0.9, ease: "power2.out", overwrite: "auto" });
       });
     }
 

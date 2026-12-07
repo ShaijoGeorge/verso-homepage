@@ -159,7 +159,7 @@
       <span>Verso</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#stories">Stories</a>
+      <a href="#journey">Explore</a>
       <a href="#features">Features</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
@@ -172,6 +172,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="field" id="field" aria-hidden="true"></div>
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-badge"><span class="badge-dot"></span> Verso &bull; Bible Reading Tracker</div>
@@ -207,77 +208,6 @@
               <div><span>New Testament</span><i><u style="--w:51%"></u></i></div>
             </div>
             <div class="ph-grid" id="phGrid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3D BIBLICAL STORIES CHRONICLE -->
-    <section class="stories" id="stories" aria-labelledby="storiesHeading">
-      <canvas class="stories-canvas" id="storiesCanvas" aria-hidden="true"></canvas>
-      <div class="wrap stories-grid">
-        <div class="stories-copy">
-          <div class="stories-head">
-            <h2 id="storiesHeading">Walk through the stories<br>that endure.</h2>
-            <p class="stories-sub">Every chapter you check off in Verso is part of a living narrative &mdash; from Creation to the Gospels.</p>
-          </div>
-
-          <div class="stories-tabs" role="tablist" aria-label="Biblical stories">
-            <button class="st-tab is-active" type="button" role="tab" aria-selected="true" data-story="0">
-              <span>01</span> Genesis 1
-            </button>
-            <button class="st-tab" type="button" role="tab" aria-selected="false" data-story="1">
-              <span>02</span> Exodus 14
-            </button>
-            <button class="st-tab" type="button" role="tab" aria-selected="false" data-story="2">
-              <span>03</span> Psalm 23
-            </button>
-            <button class="st-tab" type="button" role="tab" aria-selected="false" data-story="3">
-              <span>04</span> John 1
-            </button>
-          </div>
-
-          <article class="story-detail" aria-live="polite">
-            <div class="story-meta-row">
-              <span class="story-ref" id="storyRef">Genesis 1 &bull; Creation</span>
-              <span class="story-progress-count" id="storyMarkedCount">0 of 4 marked</span>
-            </div>
-            <blockquote class="story-verse" id="storyQuote">&ldquo;And God said, Let there be light, and there was light.&rdquo;</blockquote>
-            <p class="story-narrative" id="storyDesc">Where every reading plan begins. Watch darkness give way to morning light across fifty foundational chapters.</p>
-
-            <div class="story-controls">
-              <button class="btn primary story-mark-btn" id="storyMarkBtn" type="button" aria-pressed="false">Mark Genesis 1 read</button>
-              <div class="story-nav-arrows">
-                <button class="story-arrow" id="storyPrev" type="button" aria-label="Previous story">&larr;</button>
-                <button class="story-arrow" id="storyNext" type="button" aria-label="Next story">&rarr;</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="stories-visual">
-          <div class="story-frame-wrap">
-            <div class="story-frame" id="storyFrame">
-              <div class="story-art-stack">
-                <img src="assets/images/stories/story-creation.jpg" alt="Sunbeams breaking over primal waters in Genesis 1" class="story-art is-active" data-art="0" width="1024" height="768" loading="lazy" decoding="async">
-                <img src="assets/images/stories/story-exodus.jpg" alt="Parted twilight sea revealing a sunlit path in Exodus 14" class="story-art" data-art="1" width="1024" height="768" loading="lazy" decoding="async">
-                <img src="assets/images/stories/story-psalms.jpg" alt="Calm twilight valley stream with a shepherd and lantern in Psalm 23" class="story-art" data-art="2" width="1024" height="768" loading="lazy" decoding="async">
-                <img src="assets/images/stories/story-gospel.jpg" alt="Open parchment scroll illuminated by a golden oil lamp in John 1" class="story-art" data-art="3" width="1024" height="768" loading="lazy" decoding="async">
-              </div>
-
-              <div class="story-rays" aria-hidden="true"></div>
-              <div class="story-vignette" aria-hidden="true"></div>
-
-              <div class="story-float-badge" aria-hidden="true">
-                <span class="story-float-dot"></span>
-                <span id="storyFloatLabel">Genesis 1:3</span>
-              </div>
-
-              <div class="story-seal" id="storySeal" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Chapter Read</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -459,12 +389,20 @@
             <h3>One-tap account switching</h3>
             <p>Sharing a phone or tablet with family? Switch between saved accounts in one tap while keeping every
               reading log separate.</p>
+            <div class="acct-pills" aria-hidden="true">
+              <span class="acct-pill is-on"><i>S</i> Sarah</span>
+              <span class="acct-pill"><i>D</i> Daniel</span>
+            </div>
           </article>
 
           <article class="tile t-share">
             <h3>Share verses &amp; milestones</h3>
             <p>Create clean, themed cards for your Daily Verse, finished books, or reading progress to encourage friends
               and family.</p>
+            <div class="mini-verse" aria-hidden="true">
+              <span>&ldquo;Thy word is a lamp unto my feet&rdquo;</span>
+              <b>Psalm 119:105</b>
+            </div>
           </article>
 
           <article class="tile t-theme">
@@ -868,7 +806,6 @@
     </div>
   </footer>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
