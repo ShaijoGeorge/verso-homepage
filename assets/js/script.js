@@ -174,6 +174,8 @@ update();
 const sw = document.getElementById("themeSwitch");
 function setTheme(light) {
   document.documentElement.dataset.theme = light ? "light" : "dark";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = light ? "#f4f1fa" : "#1b1830";
   sw.setAttribute("aria-checked", String(light));
   safeSet("verso-theme", light ? "light" : "dark");
 }

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #1b1830;
   --bg-2: #241f3f;
   --surface: #26214a;
@@ -8,6 +9,7 @@
   --muted: #a9a2c2;
   --gold: #f2c46d;
   --gold-deep: #d99a3a;
+  --gold-text: #f2c46d;
   --on-gold: #1b1830;
   --radius: 20px;
   --serif: "Fraunces", Georgia, serif;
@@ -15,6 +17,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #f4f1fa;
   --bg-2: #ebe6f5;
   --surface: #ffffff;
@@ -22,8 +25,9 @@
   --line: rgba(27, 24, 48, 0.12);
   --text: #1b1830;
   --muted: #5d5878;
-  --gold: #c9871f;
-  --gold-deep: #a86d12;
+  --gold: #a66b0e;
+  --gold-deep: #8f5b09;
+  --gold-text: #8f5b09;
   --on-gold: #ffffff;
 }
 
@@ -94,9 +98,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border-radius: 999px;
-  background: rgba(242, 196, 109, 0.12);
-  border: 1px solid rgba(242, 196, 109, 0.32);
-  color: var(--gold); font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+  color: var(--gold-text); font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em;
   margin-bottom: 20px; width: fit-content;
 }
 .hero-badge .badge-dot {
@@ -187,7 +191,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 @keyframes pop { 50% { transform: scale(1.18); } }
 .try-meta { display: flex; justify-content: space-between; max-width: 520px; margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
 .try-meta b { color: var(--text); }
-.link { background: none; border: 0; color: var(--gold); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link { background: none; border: 0; color: var(--gold-text); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 /* bars */
 .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-top: 22px; }
@@ -207,7 +211,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 
 /* notification */
 .notif { margin-top: 22px; background: var(--cell); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; font-size: 0.88rem; animation: nudge 4s ease-in-out infinite; }
-.notif b { color: var(--gold); }
+.notif b { color: var(--gold-text); }
 .notif span { color: var(--text); }
 @keyframes nudge { 0%, 85%, 100% { transform: none; } 90% { transform: translateX(-4px); } 95% { transform: translateX(4px); } }
 
@@ -347,7 +351,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--gold-text);
   margin-bottom: 12px;
 }
 .about-header h2 {
@@ -376,14 +380,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .about-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(242, 196, 109, 0.35);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
 }
 .about-icon {
   width: 44px;
   height: 44px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--gold) 15%, transparent);
-  color: var(--gold);
+  color: var(--gold-text);
   display: grid;
   place-content: center;
 }
@@ -396,7 +400,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   line-height: 1.6;
 }
 .about-card a {
-  color: var(--gold);
+  color: var(--gold-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -416,7 +420,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .back-link {
   display: inline-block;
   font-size: 0.92rem;
-  color: var(--gold);
+  color: var(--gold-text);
   text-decoration: none;
   margin-bottom: 20px;
   font-weight: 500;
@@ -457,7 +461,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   gap: 8px;
 }
 .legal-content a {
-  color: var(--gold);
+  color: var(--gold-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -517,7 +521,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .footer-col a:hover,
 .footer-col a.active {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .foot-bottom {
   display: flex;
@@ -578,14 +582,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .author-name {
   font-weight: 700;
   font-size: 1rem;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .author-role {
   font-size: 0.85rem;
   color: var(--muted);
 }
 .contact-email {
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 600;
   font-size: 1.05rem;
   text-decoration: underline;
@@ -700,7 +704,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .dl-pill-direct {
   background: color-mix(in srgb, var(--gold) 20%, transparent);
-  color: var(--gold);
+  color: var(--gold-text);
   border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
 }
 .dl-pill-notice {
@@ -738,7 +742,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   justify-content: space-between;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--gold-text);
   user-select: none;
   transition: opacity 0.2s;
 }
