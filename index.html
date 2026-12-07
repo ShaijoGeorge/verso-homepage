@@ -167,11 +167,16 @@
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.content = "#f4f1fa";
       }
+      var sq = new URLSearchParams(location.search).get("season");
+      if (sq === "christmas" || (sq !== "off" && new Date().getMonth() === 11)) {
+        document.documentElement.dataset.season = "christmas";
+      }
     } catch (e) { }
   </script>
 </head>
 
 <body id="top">
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <a class="brand" href="#top" aria-label="Verso home">
@@ -185,6 +190,24 @@
       <a href="#faq">FAQ</a>
       <a href="#download">Download</a>
     </nav>
+    <div class="xmas-garland" aria-hidden="true">
+      <svg class="xmas-garland-wire" viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <path d="M0,2 Q60,18 120,2 T240,2 T360,2 T480,2 T600,2 T720,2 T840,2 T960,2 T1080,2 T1200,2" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+      <div class="xmas-bulbs">
+        <span class="xmas-bulb is-gold"></span>
+        <span class="xmas-bulb is-pine"></span>
+        <span class="xmas-bulb is-crimson"></span>
+        <span class="xmas-bulb is-warm"></span>
+        <span class="xmas-bulb is-gold"></span>
+        <span class="xmas-bulb is-pine"></span>
+        <span class="xmas-bulb is-crimson"></span>
+        <span class="xmas-bulb is-warm"></span>
+        <span class="xmas-bulb is-gold"></span>
+        <span class="xmas-bulb is-pine"></span>
+        <span class="xmas-bulb is-crimson"></span>
+      </div>
+    </div>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
   </header>
 
@@ -193,9 +216,32 @@
     <section class="hero">
       <div class="field" id="field" aria-hidden="true"></div>
       <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="xmas-bethlehem" aria-hidden="true">
+        <svg class="xmas-bethlehem-svg" viewBox="0 0 240 240" fill="none">
+          <defs>
+            <radialGradient id="xmasHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.32" />
+              <stop offset="45%" stop-color="currentColor" stop-opacity="0.09" />
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="112" fill="url(#xmasHalo)" />
+          <g class="xmas-rays-major" stroke="currentColor" stroke-linecap="round">
+            <line x1="120" y1="18" x2="120" y2="222" stroke-width="1.4" opacity="0.55" />
+            <line x1="18" y1="120" x2="222" y2="120" stroke-width="1.4" opacity="0.55" />
+            <line x1="54" y1="54" x2="186" y2="186" stroke-width="1" opacity="0.32" />
+            <line x1="186" y1="54" x2="54" y2="186" stroke-width="1" opacity="0.32" />
+          </g>
+          <path class="xmas-star-core" d="M120 48 L131 109 L192 120 L131 131 L120 192 L109 131 L48 120 L109 109 Z" fill="currentColor" opacity="0.72" />
+          <circle cx="48" cy="52" r="2.2" fill="currentColor" opacity="0.5" />
+          <circle cx="198" cy="68" r="1.8" fill="currentColor" opacity="0.45" />
+          <circle cx="182" cy="192" r="2" fill="currentColor" opacity="0.42" />
+          <circle cx="62" cy="176" r="1.6" fill="currentColor" opacity="0.38" />
+        </svg>
+      </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="hero-badge"><span class="badge-dot"></span> Verso &bull; Bible Reading Tracker</div>
+          <div class="hero-badge"><span class="badge-dot"></span><svg class="xmas-star" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg> Verso &bull; Bible Reading Tracker</div>
           <h1>Every chapter,<br>counted.</h1>
           <p class="lede">A calm companion for your daily Bible reading habit. Track chapters and watch your progress unfold.</p>
           <div class="cta-row">
@@ -226,6 +272,33 @@
               <div><span>New Testament</span><i><u style="--w:51%"></u></i></div>
             </div>
             <div class="ph-grid" id="phGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEASONAL CHRISTMAS GREETING -->
+    <section class="xmas-banner" aria-label="Christmas greeting">
+      <div class="wrap">
+        <div class="xmas-banner-card">
+          <div class="xmas-wreath" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+              <circle cx="32" cy="34" r="20" stroke="#3f8f6b" stroke-width="4.5" stroke-dasharray="6 4" opacity="0.9" />
+              <circle cx="32" cy="34" r="15" stroke="#5aa382" stroke-width="2" opacity="0.65" />
+              <circle cx="18" cy="24" r="2.4" fill="#d96b6b" />
+              <circle cx="46" cy="24" r="2.4" fill="#d96b6b" />
+              <circle cx="20" cy="46" r="2.2" fill="#f2c46d" />
+              <circle cx="44" cy="46" r="2.2" fill="#f2c46d" />
+              <path d="M32 6 L34.6 15.4 L44 18 L34.6 20.6 L32 30 L29.4 20.6 L20 18 L29.4 15.4 Z" fill="#f2c46d" />
+            </svg>
+          </div>
+          <div class="xmas-banner-copy">
+            <span class="xmas-banner-eyebrow">Merry Christmas</span>
+            <h2>Unto us a Light is born.</h2>
+            <blockquote class="xmas-verse">
+              <p>&ldquo;Glory to God in the highest, and on earth peace, good will toward men.&rdquo;</p>
+              <cite>- Luke 2:14</cite>
+            </blockquote>
           </div>
         </div>
       </div>
@@ -828,6 +901,7 @@
     <div class="wrap foot-bottom">
       <span>Verso &bull; Designed and built with care by <a href="https://shaijogeorge.vercel.app/" target="_blank"
           rel="noopener">Shaijo George</a></span>
+      <span class="xmas-foot-note">Wishing you a peaceful and blessed Christmas.</span>
       <span>&copy; <span id="year"></span> Verso. All rights reserved.</span>
     </div>
   </footer>

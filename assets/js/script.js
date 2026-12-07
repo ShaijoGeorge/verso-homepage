@@ -734,3 +734,134 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
   }
   requestAnimationFrame(raf);
 }
+
+/* ---------- Seasonal Christmas Vibe (Auto-active in December) ---------- */
+(function initChristmasSeason() {
+  if (document.documentElement.dataset.season !== "christmas") return;
+
+  const phHello = document.querySelector(".ph-hello");
+  if (phHello) phHello.textContent = "Merry Christmas";
+
+  const stVerseText = document.querySelector(".st-verse-card p");
+  const stVerseCite = document.querySelector(".st-verse-card cite");
+  if (stVerseText && stVerseCite) {
+    stVerseText.textContent = "\u201CGlory to God in the highest, and on earth peace.\u201D";
+    stVerseCite.textContent = "Luke 2:14";
+  }
+
+  const canvas = document.getElementById("snowCanvas");
+  if (!canvas || reduced) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const isCompact = isTouchDevice || window.innerWidth <= 960;
+  const count = isCompact ? 28 : 54;
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+
+  const particles = Array.from({ length: count }, (_, idx) => {
+    const kind = idx % 7 === 0 ? "star" : idx % 9 === 0 ? "ember" : idx % 5 === 0 ? "bokeh" : "snow";
+    return {
+      kind,
+      x: Math.random(),
+      y: Math.random(),
+      r: kind === "bokeh" ? 3.2 + Math.random() * 2.2 : kind === "ember" ? 1.4 + Math.random() * 1.1 : 1.2 + Math.random() * 2.1,
+      vy: kind === "ember" ? -(0.08 + Math.random() * 0.1) : kind === "bokeh" ? 0.1 + Math.random() * 0.12 : 0.14 + Math.random() * 0.22,
+      swayAmp: kind === "bokeh" ? 14 + Math.random() * 14 : 9 + Math.random() * 13,
+      swaySpeed: 0.0006 + Math.random() * 0.0008,
+      phase: Math.random() * Math.PI * 2,
+      opacity: kind === "bokeh" ? 0.09 + Math.random() * 0.09 : kind === "ember" ? 0.28 + Math.random() * 0.26 : 0.22 + Math.random() * 0.28
+    };
+  });
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  let lastResizeW = window.innerWidth;
+  resizeCanvas();
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastResizeW && isTouchDevice) return;
+    lastResizeW = window.innerWidth;
+    resizeCanvas();
+  }, { passive: true });
+
+  function drawStar(cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r * 2.0);
+    ctx.lineTo(cx + r * 0.45, cy - r * 0.45);
+    ctx.lineTo(cx + r * 2.0, cy);
+    ctx.lineTo(cx + r * 0.45, cy + r * 0.45);
+    ctx.lineTo(cx, cy + r * 2.0);
+    ctx.lineTo(cx - r * 0.45, cy + r * 0.45);
+    ctx.lineTo(cx - r * 2.0, cy);
+    ctx.lineTo(cx - r * 0.45, cy - r * 0.45);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  let lastTime = performance.now();
+  function tick(now) {
+    const dt = Math.min(48, now - lastTime);
+    lastTime = now;
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.documentElement.dataset.theme === "light";
+    const snowRgb = isLight ? "143, 161, 177" : "245, 239, 230";
+    const starRgb = isLight ? "201, 139, 32" : "228, 169, 60";
+    const emberRgb = isLight ? "196, 120, 42" : "247, 196, 107";
+
+    for (const p of particles) {
+      p.y += (p.vy * dt * 0.06) / Math.max(height, 400) * 100;
+      if (p.vy > 0 && p.y > 1.05) p.y = -0.05;
+      if (p.vy < 0 && p.y < -0.05) p.y = 1.05;
+
+      const x = p.x * width + Math.sin(now * p.swaySpeed + p.phase) * p.swayAmp;
+      const y = p.y * height;
+
+      if (p.kind === "star") {
+        const twinkle = 0.68 + 0.32 * Math.sin(now * 0.0026 + p.phase);
+        ctx.fillStyle = `rgba(${starRgb}, ${(p.opacity * 1.35 * twinkle).toFixed(3)})`;
+        drawStar(x, y, p.r);
+      } else if (p.kind === "ember") {
+        const flicker = 0.65 + 0.35 * Math.sin(now * 0.0032 + p.phase);
+        ctx.fillStyle = `rgba(${emberRgb}, ${(p.opacity * flicker).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = `rgba(${snowRgb}, ${p.opacity.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  const start = () => {
+    if (rafId || document.hidden) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  };
+  const stop = () => {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+})();
