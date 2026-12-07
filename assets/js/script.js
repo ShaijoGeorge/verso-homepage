@@ -1,6 +1,6 @@
 /* ---------- App Version & GitHub Releases Config ---------- */
 const GITHUB_REPO = "ShaijoGeorge/Verso";
-const FALLBACK_VERSION = "2.0.3";
+const FALLBACK_VERSION = "2.0.4";
 const FALLBACK_APK_URL = `https://github.com/${GITHUB_REPO}/releases/download/v${FALLBACK_VERSION}/verso-v${FALLBACK_VERSION}.apk`;
 const RELEASE_CACHE_KEY = "verso-latest-apk-v2";
 const RELEASE_CACHE_TTL_MS = 15 * 60 * 1000;
