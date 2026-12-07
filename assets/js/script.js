@@ -297,11 +297,13 @@ function renderCanonPreview() {
   const titleEl = document.getElementById("stCanonTitle");
   const bookEl = document.getElementById("stBookName");
   const subEl = document.getElementById("stBookSub");
+  const bookCard = bookEl?.closest(".st-book-card");
   const entry = CANON_DATA[previewCanon];
   if (!entry || !titleEl || !bookEl || !subEl) return;
   titleEl.textContent = entry.title;
   bookEl.textContent = entry[previewLang].book;
   subEl.textContent = entry[previewLang].sub;
+  if (bookCard) bookCard.lang = previewLang;
 }
 
 document.querySelectorAll("[data-canon]").forEach(btn => {

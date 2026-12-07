@@ -13,7 +13,8 @@
   --on-gold: #1b1830;
   --radius: 20px;
   --serif: "Fraunces", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Instrument Sans", "Anek Malayalam", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ml: "Anek Malayalam", "Noto Sans Malayalam", sans-serif;
 }
 
 :root[data-theme="light"] {
@@ -44,6 +45,7 @@ body {
   transition: background 0.4s ease, color 0.4s ease;
 }
 a { color: inherit; }
+:lang(ml) { font-family: var(--ml); line-height: 1.45; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 .skip-link {
   position: fixed; top: -100px; left: 16px; z-index: 40;
