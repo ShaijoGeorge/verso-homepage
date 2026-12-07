@@ -58,7 +58,16 @@
         "alternateName": ["Verso", "Verso Tracker", "Verso Bible"],
         "operatingSystem": "Android",
         "applicationCategory": "LifestyleApplication",
+        "softwareVersion": "2.0.3",
         "downloadUrl": "https://github.com/ShaijoGeorge/Verso/releases/latest",
+        "featureList": [
+          "Chapter tracking across all 73 Bible books",
+          "Daily reading streaks with streak freeze support",
+          "Old and New Testament progress charts",
+          "Cross-device cloud sync and offline tracking",
+          "Gentle daily reading reminders",
+          "Light and dark mode"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -206,7 +215,7 @@
           <article class="tile t-streak">
             <div class="big"><span data-count="21">0</span></div>
             <h3>Day streak</h3>
-            <p>Read a little every day and watch your consistency grow.</p>
+            <p>Read a little every day and watch your consistency grow, with streak freeze support to help protect your progress.</p>
           </article>
 
           <article class="tile t-charts">
@@ -325,7 +334,7 @@
             <div class="ans"><p>Yes, 100%. Your reading progress belongs only to you. Verso does not collect personal data to sell, display advertisements, or track you across the web.</p></div>
           </details>
 
-          <details>
+          <details id="faq-platforms">
             <summary>Which platforms does Verso support today?</summary>
             <div class="ans"><p>Verso is available today via direct download for <strong>Android</strong> (APK). Standalone Desktop (Windows) and mobile (iOS) editions are in active development.</p></div>
           </details>
@@ -352,7 +361,7 @@
             </div>
           </details>
 
-          <details>
+          <details id="faq-ios">
             <summary>Can I install Verso on iOS (iPhone or iPad)?</summary>
             <div class="ans">
               <p>An official iOS version is planned for the Apple App Store in an upcoming release! Because iOS does not support direct website downloads for the general public, iPhone and iPad users will be able to download Verso directly from the App Store once launched.</p>
@@ -401,6 +410,7 @@
                     <div class="dl-title-row">
                       <h3>Android</h3>
                       <span class="dl-pill dl-pill-direct">Direct APK</span>
+                      <span class="dl-pill dl-pill-notice" id="androidVersion">v2.0.3</span>
                     </div>
                     <p class="dl-platform-sub">Official APK Installer &bull; Android 8.0 and newer (Play Store coming soon)</p>
                   </div>
@@ -408,7 +418,8 @@
                 <p class="dl-card-desc">Download and install the APK directly to your phone or tablet today. Google Play Store release will follow in an upcoming update.</p>
               </div>
               <div class="dl-card-action">
-                <a class="btn primary" data-dl="android" href="https://github.com/ShaijoGeorge/Verso/releases/download/v2.0.3/verso-v2.0.3.apk" download="verso-v2.0.3.apk">Download APK</a>
+                <a class="btn primary" data-dl="android" href="https://github.com/ShaijoGeorge/Verso/releases/download/v2.0.3/verso-v2.0.3.apk">Download APK</a>
+                <a class="dl-release-link" id="androidReleaseLink" href="https://github.com/ShaijoGeorge/Verso/releases/latest" target="_blank" rel="noopener">Release notes</a>
               </div>
             </div>
 
@@ -468,7 +479,7 @@
                 <p class="dl-card-desc">Full desktop experience designed for focused Bible reading, keyboard navigation, and automatic cloud sync with your phone.</p>
               </div>
               <div class="dl-card-action">
-                <a class="btn ghost" href="#faq">Coming Soon</a>
+                <a class="btn ghost" href="#faq-platforms" data-open-faq="faq-platforms">Platform Status</a>
               </div>
             </div>
           </div>
@@ -495,7 +506,7 @@
                 <p class="dl-card-desc">We are preparing Verso for the Apple App Store. The iOS release will be available for iPhone and iPad once store submission is complete.</p>
               </div>
               <div class="dl-card-action">
-                <a class="btn ghost" href="#faq">Coming Soon</a>
+                <a class="btn ghost" href="#faq-ios" data-open-faq="faq-ios">iOS Details</a>
               </div>
             </div>
           </div>

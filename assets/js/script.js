@@ -2,31 +2,36 @@
 const GITHUB_REPO = "ShaijoGeorge/Verso";
 const FALLBACK_VERSION = "2.0.3";
 const FALLBACK_APK_URL = `https://github.com/${GITHUB_REPO}/releases/download/v${FALLBACK_VERSION}/verso-v${FALLBACK_VERSION}.apk`;
-const RELEASE_CACHE_KEY = "verso-latest-apk-v1";
+const RELEASE_CACHE_KEY = "verso-latest-apk-v2";
 const RELEASE_CACHE_TTL_MS = 15 * 60 * 1000;
 
 /* ---------- Download links ---------- */
 const DOWNLOADS = {
   android: FALLBACK_APK_URL,
-  windows: "#download",
+  windows: "#faq-platforms",
   source:  "#"
 };
 
-function applyAndroidDownload(url, filename) {
+function applyAndroidDownload(url, version, releaseUrl) {
   document.querySelectorAll('[data-dl="android"]').forEach(a => {
     a.href = url;
-    if (filename) a.download = filename;
   });
+  const versionEl = document.getElementById("androidVersion");
+  if (versionEl && version) versionEl.textContent = version;
+  const releaseEl = document.getElementById("androidReleaseLink");
+  if (releaseEl && releaseUrl) releaseEl.href = releaseUrl;
 }
 
 document.querySelectorAll("[data-dl]").forEach(a => {
   const url = DOWNLOADS[a.dataset.dl];
-  if (url) {
-    a.href = url;
-    if (a.dataset.dl === "android") {
-      a.download = `verso-v${FALLBACK_VERSION}.apk`;
-    }
-  }
+  if (url) a.href = url;
+});
+
+document.querySelectorAll("[data-open-faq]").forEach(a => {
+  a.addEventListener("click", () => {
+    const target = document.getElementById(a.dataset.openFaq);
+    if (target && target.tagName === "DETAILS") target.open = true;
+  });
 });
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,7 +44,7 @@ async function resolveLatestApk() {
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
       if (cached && cached.url && Date.now() - cached.ts < RELEASE_CACHE_TTL_MS) {
-        applyAndroidDownload(cached.url, cached.name);
+        applyAndroidDownload(cached.url, cached.version, cached.releaseUrl);
         return;
       }
     }
@@ -53,10 +58,13 @@ async function resolveLatestApk() {
     const assets = Array.isArray(data.assets) ? data.assets : [];
     const apk = assets.find(a => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"));
     if (apk && apk.browser_download_url) {
-      applyAndroidDownload(apk.browser_download_url, apk.name);
+      const version = typeof data.tag_name === "string" ? data.tag_name : "";
+      const releaseUrl = typeof data.html_url === "string" ? data.html_url : "";
+      applyAndroidDownload(apk.browser_download_url, version, releaseUrl);
       safeSet(RELEASE_CACHE_KEY, JSON.stringify({
         url: apk.browser_download_url,
-        name: apk.name,
+        version,
+        releaseUrl,
         ts: Date.now()
       }));
     }
