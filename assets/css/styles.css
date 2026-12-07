@@ -729,20 +729,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .dl-card-action {
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.dl-release-link {
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-.dl-release-link:hover {
-  color: var(--gold-text);
 }
 
 /* ANDROID INSTALL HELP ACCORDION */

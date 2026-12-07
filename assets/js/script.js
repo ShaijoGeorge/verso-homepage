@@ -12,14 +12,10 @@ const DOWNLOADS = {
   source:  "#"
 };
 
-function applyAndroidDownload(url, version, releaseUrl) {
+function applyAndroidDownload(url) {
   document.querySelectorAll('[data-dl="android"]').forEach(a => {
     a.href = url;
   });
-  const versionEl = document.getElementById("androidVersion");
-  if (versionEl && version) versionEl.textContent = version;
-  const releaseEl = document.getElementById("androidReleaseLink");
-  if (releaseEl && releaseUrl) releaseEl.href = releaseUrl;
 }
 
 document.querySelectorAll("[data-dl]").forEach(a => {
@@ -44,7 +40,7 @@ async function resolveLatestApk() {
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
       if (cached && cached.url && Date.now() - cached.ts < RELEASE_CACHE_TTL_MS) {
-        applyAndroidDownload(cached.url, cached.version, cached.releaseUrl);
+        applyAndroidDownload(cached.url);
         return;
       }
     }
@@ -58,13 +54,9 @@ async function resolveLatestApk() {
     const assets = Array.isArray(data.assets) ? data.assets : [];
     const apk = assets.find(a => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"));
     if (apk && apk.browser_download_url) {
-      const version = typeof data.tag_name === "string" ? data.tag_name : "";
-      const releaseUrl = typeof data.html_url === "string" ? data.html_url : "";
-      applyAndroidDownload(apk.browser_download_url, version, releaseUrl);
+      applyAndroidDownload(apk.browser_download_url);
       safeSet(RELEASE_CACHE_KEY, JSON.stringify({
         url: apk.browser_download_url,
-        version,
-        releaseUrl,
         ts: Date.now()
       }));
     }
