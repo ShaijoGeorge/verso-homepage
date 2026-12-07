@@ -768,9 +768,9 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
       x: Math.random(),
       y: Math.random(),
       r: kind === "bokeh" ? 3.2 + Math.random() * 2.2 : kind === "ember" ? 1.4 + Math.random() * 1.1 : 1.2 + Math.random() * 2.1,
-      vy: kind === "ember" ? -(0.08 + Math.random() * 0.1) : kind === "bokeh" ? 0.1 + Math.random() * 0.12 : 0.14 + Math.random() * 0.22,
+      vyPx: kind === "ember" ? -(14 + Math.random() * 12) : kind === "bokeh" ? 18 + Math.random() * 14 : 24 + Math.random() * 22,
       swayAmp: kind === "bokeh" ? 14 + Math.random() * 14 : 9 + Math.random() * 13,
-      swaySpeed: 0.0006 + Math.random() * 0.0008,
+      swaySpeed: 0.00035 + Math.random() * 0.00045,
       phase: Math.random() * Math.PI * 2,
       opacity: kind === "bokeh" ? 0.09 + Math.random() * 0.09 : kind === "ember" ? 0.28 + Math.random() * 0.26 : 0.22 + Math.random() * 0.28
     };
@@ -819,9 +819,9 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
     const emberRgb = isLight ? "196, 120, 42" : "247, 196, 107";
 
     for (const p of particles) {
-      p.y += (p.vy * dt * 0.06) / Math.max(height, 400) * 100;
-      if (p.vy > 0 && p.y > 1.05) p.y = -0.05;
-      if (p.vy < 0 && p.y < -0.05) p.y = 1.05;
+      p.y += (p.vyPx * (dt / 1000)) / Math.max(height, 480);
+      if (p.vyPx > 0 && p.y > 1.05) p.y = -0.05;
+      if (p.vyPx < 0 && p.y < -0.05) p.y = 1.05;
 
       const x = p.x * width + Math.sin(now * p.swaySpeed + p.phase) * p.swayAmp;
       const y = p.y * height;
