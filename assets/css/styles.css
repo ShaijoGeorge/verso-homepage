@@ -219,7 +219,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   transition: background 0.4s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 .tile::after,
-.about-card::after {
+.about-card::after,
+.dl-card::after,
+.dl-banner::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -230,7 +232,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   transition: opacity 0.35s ease;
 }
 .tile:hover::after,
-.about-card:hover::after {
+.about-card:hover::after,
+.dl-card:hover::after,
+.dl-banner:hover::after {
   opacity: 1;
 }
 .tile:hover {
@@ -383,16 +387,22 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .faq summary {
   list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative;
   font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+.faq summary:hover {
+  color: var(--gold-text);
+  padding-left: 6px;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before, .faq summary::after {
   content: ""; position: absolute; right: 6px; top: 50%; width: 16px; height: 2px;
-  background: var(--gold); border-radius: 2px; transition: transform 0.3s ease;
+  background: var(--gold); border-radius: 2px; transition: transform 0.3s cubic-bezier(.2,.7,.2,1);
 }
 .faq summary::after { transform: rotate(90deg); }
 .faq details[open] summary::after { transform: rotate(0deg); }
-.faq .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
-.faq details[open] .ans { grid-template-rows: 1fr; }
+.faq details:not(.is-js-accordion) .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.faq details:not(.is-js-accordion)[open] .ans { grid-template-rows: 1fr; }
+.faq details.is-js-accordion .ans { display: block; overflow: hidden; }
 .faq .ans > p,
 .faq .ans > .ans-inner {
   overflow: hidden;
@@ -474,6 +484,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   object-fit: cover;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   display: block;
+  transition: transform 0.3s cubic-bezier(.2,.7,.2,1);
+}
+.brand:hover .brand-icon {
+  transform: scale(1.07) rotate(-5deg);
 }
 
 .ph-user { display: flex; align-items: center; gap: 8px; }
@@ -661,14 +675,33 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   letter-spacing: -0.01em;
 }
 .footer-col a {
+  position: relative;
+  width: fit-content;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.92rem;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--gold-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(.2,.7,.2,1);
 }
 .footer-col a:hover,
 .footer-col a.active {
   color: var(--gold-text);
+  transform: translateX(2px);
+}
+.footer-col a:hover::after,
+.footer-col a.active::after {
+  transform: scaleX(1);
 }
 .foot-bottom {
   display: flex;
@@ -751,6 +784,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   margin-bottom: 28px;
 }
 .dl-banner {
+  position: relative;
+  overflow: hidden;
   background: color-mix(in srgb, var(--surface) 92%, var(--gold) 8%);
   border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
   border-radius: var(--radius);
@@ -759,6 +794,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   gap: 16px;
   align-items: flex-start;
   margin-bottom: 32px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.dl-banner:hover {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  transform: translateY(-2px);
 }
 .dl-banner-icon {
   flex-shrink: 0;
@@ -790,15 +830,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   margin-bottom: 32px;
 }
 .dl-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 26px 28px;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(.2,.7,.2,1), box-shadow 0.3s ease;
 }
 .dl-card:hover {
+  transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.28);
 }
 .dl-card-subtle {
   opacity: 0.92;
@@ -829,6 +872,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(.2,.7,.2,1), background 0.3s ease;
+}
+.dl-card:hover .dl-platform-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: color-mix(in srgb, var(--gold) 20%, var(--cell));
 }
 .dl-title-row {
   display: flex;

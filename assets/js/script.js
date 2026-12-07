@@ -524,14 +524,77 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
   revealOnce(".story-card", { trigger: ".story-card", y: 30, duration: 0.8 });
   revealOnce(".about-card", { trigger: ".about-grid", y: 30, stagger: 0.12, start: "top 84%" });
   revealOnce(".faq h2", { trigger: ".faq" });
-  revealOnce(".faq details", { trigger: ".faq-list", y: 18, duration: 0.55, stagger: 0.05, start: "top 85%" });
+  revealOnce(".faq details", { trigger: ".faq-list", y: 18, duration: 0.55, stagger: 0.05, start: "top 88%" });
   revealOnce(".dl-header > *", { trigger: ".dl-header", stagger: 0.08 });
-  revealOnce(".dl-banner, .dl-card", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 85%" });
-  revealOnce(".footer-content > *", { trigger: ".footer", y: 20, stagger: 0.1, start: "top 92%" });
+  revealOnce(".dl-banner, .dl-card, .download .note", { trigger: ".dl-banner", y: 26, stagger: 0.1, start: "top 88%" });
+  revealOnce(".footer-brand, .footer-col, .foot-bottom", { trigger: ".footer", y: 20, stagger: 0.08, start: "top 95%" });
+
+  // Smooth GSAP open/close accordions for FAQ & Android install steps
+  document.querySelectorAll(".faq details, .dl-help").forEach(details => {
+    const summary = details.querySelector("summary");
+    const content = details.querySelector(".ans, .dl-help-content");
+    if (!summary || !content) return;
+
+    details.classList.add("is-js-accordion");
+    let anim = null;
+
+    summary.addEventListener("click", e => {
+      e.preventDefault();
+      if (anim) anim.kill();
+
+      if (details.open) {
+        anim = gsap.to(content, {
+          height: 0,
+          marginTop: 0,
+          paddingTop: 0,
+          paddingBottom: 0,
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.inOut",
+          onComplete: () => {
+            details.open = false;
+            gsap.set(content, { clearProps: "height,marginTop,paddingTop,paddingBottom,opacity,overflow" });
+            ScrollTrigger.refresh();
+          }
+        });
+      } else {
+        details.open = true;
+        gsap.set(content, { clearProps: "height,marginTop,paddingTop,paddingBottom,opacity,overflow" });
+        const cs = getComputedStyle(content);
+        const targetH = content.scrollHeight;
+        const targetMt = parseFloat(cs.marginTop) || 0;
+        const targetPt = parseFloat(cs.paddingTop) || 0;
+        const targetPb = parseFloat(cs.paddingBottom) || 0;
+        gsap.set(content, { height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, overflow: "hidden" });
+        anim = gsap.to(content, {
+          height: targetH,
+          marginTop: targetMt,
+          paddingTop: targetPt,
+          paddingBottom: targetPb,
+          opacity: 1,
+          duration: 0.38,
+          ease: "power3.out",
+          onComplete: () => {
+            gsap.set(content, { clearProps: "height,marginTop,paddingTop,paddingBottom,opacity,overflow" });
+            ScrollTrigger.refresh();
+          }
+        });
+
+        const items = content.querySelectorAll("li");
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { x: -8, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.35, stagger: 0.06, delay: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
+          );
+        }
+      }
+    });
+  });
 
   // Cursor spotlight on cards & ambient hero glow tracking for fine pointers
   if (window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".bento .tile, .about-card").forEach(card => {
+    document.querySelectorAll(".bento .tile, .about-card, .dl-card, .dl-banner").forEach(card => {
       card.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
