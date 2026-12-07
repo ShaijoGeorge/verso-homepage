@@ -183,3 +183,296 @@ setTheme(safeGet("verso-theme") === "light");
 sw.addEventListener("click", () => setTheme(sw.getAttribute("aria-checked") !== "true"));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Interactive Pinned Walkthrough (#journey) ---------- */
+const journeyEl = document.getElementById("journey");
+const jSteps = [...document.querySelectorAll(".j-step")];
+const stPanels = [...document.querySelectorAll(".st-panel")];
+const stagePhone = document.getElementById("stagePhone");
+let activeStepIdx = 0;
+
+function setJourneyStep(idx) {
+  const clamped = Math.max(0, Math.min(3, idx));
+  if (clamped === activeStepIdx && jSteps[clamped]?.classList.contains("is-active")) return;
+  activeStepIdx = clamped;
+  jSteps.forEach((btn, i) => {
+    const on = i === clamped;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  stPanels.forEach((panel, i) => {
+    panel.classList.toggle("is-active", i === clamped);
+  });
+}
+
+// Panel 0: Canon & Language preview
+const CANON_DATA = {
+  catholic: {
+    title: "Catholic Canon \u2022 73 Books",
+    en: { book: "Psalms \u2022 150 chapters", sub: "Old Testament \u2022 Progress kept across canons" },
+    ml: { book: "\u0D38\u0D19\u0D4D\u0D15\u0D40\u0D7C\u0D24\u0D4D\u0D24\u0D28\u0D19\u0D4D\u0D19\u0D7E \u2022 150 \u0D05\u0D27\u0D4D\u0D2F\u0D3E\u0D2F\u0D19\u0D4D\u0D19\u0D7E", sub: "\u0D2A\u0D34\u0D2F \u0D28\u0D3F\u0D2F\u0D2E\u0D02 \u2022 POC Malayalam" }
+  },
+  protestant: {
+    title: "Protestant Canon \u2022 66 Books",
+    en: { book: "Genesis \u2022 50 chapters", sub: "Old Testament \u2022 Switch anytime without data loss" },
+    ml: { book: "\u0D09\u0D32\u0D4D\u0D2A\u0D24\u0D4D\u0D24\u0D3F \u2022 50 \u0D05\u0D27\u0D4D\u0D2F\u0D3E\u0D2F\u0D19\u0D4D\u0D19\u0D7E", sub: "\u0D2A\u0D34\u0D2F \u0D28\u0D3F\u0D2F\u0D2E\u0D02 \u2022 BSI Malayalam" }
+  },
+  orthodox: {
+    title: "Orthodox Canon \u2022 77 Books",
+    en: { book: "Psalm 151 \u2022 1 chapter", sub: "Eastern Orthodox \u2022 Full canon support" },
+    ml: { book: "\u0D38\u0D19\u0D4D\u0D15\u0D40\u0D7C\u0D24\u0D4D\u0D24\u0D28\u0D02 151 \u2022 1 \u0D05\u0D27\u0D4D\u0D2F\u0D3E\u0D2F\u0D02", sub: "Orthodox Tradition \u2022 Bilingual" }
+  }
+};
+let previewCanon = "catholic";
+let previewLang = "en";
+
+function renderCanonPreview() {
+  const titleEl = document.getElementById("stCanonTitle");
+  const bookEl = document.getElementById("stBookName");
+  const subEl = document.getElementById("stBookSub");
+  const entry = CANON_DATA[previewCanon];
+  if (!entry || !titleEl || !bookEl || !subEl) return;
+  titleEl.textContent = entry.title;
+  bookEl.textContent = entry[previewLang].book;
+  subEl.textContent = entry[previewLang].sub;
+}
+
+document.querySelectorAll("[data-canon]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    previewCanon = btn.dataset.canon;
+    document.querySelectorAll("[data-canon]").forEach(b => b.classList.toggle("is-on", b === btn));
+    renderCanonPreview();
+  });
+});
+document.querySelectorAll("[data-lang]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    previewLang = btn.dataset.lang;
+    document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("is-on", b === btn));
+    renderCanonPreview();
+  });
+});
+
+// Panel 1: Offline sample chapter checklist
+const stChGrid = document.getElementById("stChGrid");
+if (stChGrid) {
+  const stHeading = document.getElementById("stChapterHeading");
+  const stNtPct = document.getElementById("stNtPct");
+  const stNtBar = document.getElementById("stNtBar");
+  const updateStageChapters = () => {
+    const checked = [...stChGrid.children].filter(b => b.getAttribute("aria-pressed") === "true").length;
+    const pct = 49 + checked;
+    if (stHeading) stHeading.textContent = `John \u2022 ${checked} of 8 read`;
+    if (stNtPct) stNtPct.textContent = `${pct}%`;
+    if (stNtBar) stNtBar.style.width = `${pct}%`;
+  };
+  for (let i = 1; i <= 8; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = i;
+    b.setAttribute("aria-label", `John chapter ${i}`);
+    b.setAttribute("aria-pressed", i <= 5 ? "true" : "false");
+    b.addEventListener("click", () => {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      updateStageChapters();
+    });
+    stChGrid.appendChild(b);
+  }
+  updateStageChapters();
+}
+
+// Panel 2: Streak Freeze interactive preview
+const stFreezeToggle = document.getElementById("stFreezeToggle");
+if (stFreezeToggle) {
+  let frozen = false;
+  const card = document.getElementById("stFreezeCard");
+  const pill = document.getElementById("stStreakPill");
+  const statusEl = document.getElementById("stFreezeStatus");
+  const noteEl = document.getElementById("stFreezeNote");
+  stFreezeToggle.addEventListener("click", () => {
+    frozen = !frozen;
+    if (card) card.classList.toggle("is-frozen", frozen);
+    if (pill) {
+      pill.classList.toggle("is-frozen", frozen);
+      pill.textContent = frozen ? "Freeze active \u2022 21d" : "21-day streak";
+    }
+    if (statusEl) statusEl.textContent = frozen ? "Streak Freeze Active" : "Active daily streak";
+    if (noteEl) {
+      noteEl.textContent = frozen
+        ? "Protected! Your 21-day streak stays safe until you read next."
+        : "Tap to see how a streak freeze protects your progress on a busy day.";
+    }
+    stFreezeToggle.textContent = frozen ? "Reset Preview" : "Preview Streak Freeze";
+  });
+}
+
+// Panel 3: Phone preview theme (Dark / AMOLED / Light)
+document.querySelectorAll("[data-ptheme]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.ptheme;
+    if (stagePhone) stagePhone.dataset.previewTheme = mode;
+    document.querySelectorAll("[data-ptheme]").forEach(b => b.classList.toggle("is-on", b === btn));
+  });
+});
+
+/* ---------- Lenis Smooth Scroll & GSAP ScrollTrigger ---------- */
+let lenis = null;
+let journeyTrigger = null;
+
+if (!reduced && window.Lenis) {
+  lenis = new window.Lenis({
+    duration: 1.1,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+}
+
+function scrollToTarget(el, offset = -72) {
+  if (!el) return;
+  if (lenis) {
+    lenis.scrollTo(el, { offset });
+  } else {
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  const href = link.getAttribute("href");
+  if (!href || href === "#") return;
+  link.addEventListener("click", e => {
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    scrollToTarget(target, href === "#top" ? 0 : -72);
+  });
+});
+
+jSteps.forEach((btn, idx) => {
+  btn.addEventListener("click", () => {
+    setJourneyStep(idx);
+    if (journeyTrigger && window.innerWidth >= 881) {
+      const targetY = journeyTrigger.start + (idx / 3) * (journeyTrigger.end - journeyTrigger.start);
+      if (lenis) {
+        lenis.scrollTo(targetY);
+      } else {
+        window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
+      }
+    }
+  });
+});
+
+if (!reduced && window.gsap && window.ScrollTrigger) {
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (lenis) {
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Global scroll progress bar under fixed navbar
+  const progressBar = document.querySelector("#scrollProgress span");
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true
+      }
+    });
+  }
+
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 881px)", () => {
+    // Hero subtle depth parallax on scroll
+    gsap.to(".hero .field", {
+      yPercent: 16,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.6
+      }
+    });
+
+    gsap.to(".hero .hero-copy", {
+      y: -24,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.6
+      }
+    });
+
+    // Pinned 4-step interactive walkthrough
+    if (journeyEl) {
+      journeyTrigger = ScrollTrigger.create({
+        trigger: journeyEl,
+        start: "top top",
+        end: "+=2000",
+        pin: true,
+        scrub: 0.4,
+        snap: {
+          snapTo: [0, 0.3333, 0.6666, 1],
+          duration: { min: 0.2, max: 0.45 },
+          ease: "power2.out"
+        },
+        onUpdate(self) {
+          const step = Math.min(3, Math.floor(self.progress * 3.999));
+          setJourneyStep(step);
+        }
+      });
+
+      gsap.fromTo(
+        "#stagePhone",
+        { y: 12, rotate: -1 },
+        {
+          y: -10,
+          rotate: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: journeyEl,
+            start: "top top",
+            end: "+=2000",
+            scrub: 0.8
+          }
+        }
+      );
+    }
+
+    return () => {
+      journeyTrigger = null;
+    };
+  });
+
+  // Subtle magnetic pull on primary buttons for mouse users
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".btn.primary").forEach(btn => {
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: "power2.out" });
+      });
+      btn.addEventListener("pointerleave", () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: "elastic.out(1, 0.5)" });
+      });
+    });
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+} else if (lenis) {
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
